@@ -1,12 +1,83 @@
 ---
-import { HEAD_HTML, BODY_HTML } from '../data/live-home.mjs';
+import { BODY_HTML } from '../data/live-home.mjs';
 import SwiftyMascot from '../components/SwiftyMascot.astro';
 import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
 ---
 
 <!doctype html>
 <html lang="en">
-  <head set:html={HEAD_HTML} />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ridgevale Roofing | Trusted Roofing &amp; Exterior Services</title>
+    <link rel="shortcut icon" href="/assets/img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/roofx/26d1d0ae9d7962c4.css" />
+    <style is:inline>
+      /* Sticky header & clean demo tweaks matching exact Roofx design */
+      .rv-account-link {
+        display: inline-flex !important;
+        align-items: center;
+        padding: 8px 14px !important;
+        margin-left: 8px;
+        border-radius: 6px;
+        border: 1.5px solid #fe5d14 !important;
+        color: #fe5d14 !important;
+        font-weight: 700 !important;
+        transition: all 0.2s ease;
+      }
+      .rv-account-link:hover {
+        background: #fe5d14 !important;
+        color: #ffffff !important;
+      }
+      #sticky-header.sticky-menu {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 990;
+        background: #ffffff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        animation: rvFadeDown 0.25s ease;
+      }
+      @keyframes rvFadeDown {
+        from { transform: translateY(-100%); }
+        to { transform: translateY(0); }
+      }
+      /* Guarantee all sections stay visible without Next.js JS hydration */
+      .wow {
+        visibility: visible !important;
+        animation: none !important;
+        opacity: 1 !important;
+      }
+      .odometer {
+        font-variant-numeric: tabular-nums;
+      }
+      .rv-form-msg {
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .rv-form-msg.ok {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+      }
+      .rv-form-msg.err {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+      }
+      /* Hide empty placeholder imgs left by Next.js slick clones */
+      img[src=""] {
+        display: none !important;
+      }
+    </style>
+  </head>
   <body>
     <Fragment set:html={BODY_HTML} />
     <AnalyticsBeacon />
@@ -117,7 +188,7 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
           });
         });
 
-        // 5. Open Indie mascot when user clicks "Contact" / "Get a Quote" links pointing to #roofx-demo-contact
+        // 5. Open Rio mascot when user clicks "Contact" / "Get a Quote" links pointing to #roofx-demo-contact
         document.querySelectorAll('a[href="#roofx-demo-contact"]').forEach((a) => {
           a.addEventListener('click', (e) => {
             e.preventDefault();
