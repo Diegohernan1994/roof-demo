@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 68" fill="none" role="img" aria-label="Ridgevale Roofing">
+  <!-- Exact Roofx roof gable + chimney + dot mark (light version) -->
+  <g stroke="#ffffff" stroke-width="4.5" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M14 58 L46 22 L78 58" fill="none" />
+    <line x1="25" y1="48" x2="67" y2="48" />
+    <line x1="24" y1="31" x2="24" y2="47" stroke-width="5.2" />
+  </g>
+  <circle cx="46" cy="39" r="3.6" fill="#fe5d14" />
+  <text x="90" y="49" fill="#ffffff" font-family="Poppins, 'DM Sans', system-ui, -apple-system, sans-serif" font-size="35" font-weight="800" letter-spacing="-0.8">Ridgevale</text>
+</svg>
