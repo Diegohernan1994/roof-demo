@@ -1,0 +1,130 @@
+---
+import { HEAD_HTML, BODY_HTML } from '../data/live-home.mjs';
+import SwiftyMascot from '../components/SwiftyMascot.astro';
+import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head set:html={HEAD_HTML} />
+  <body>
+    <Fragment set:html={BODY_HTML} />
+    <AnalyticsBeacon />
+    <SwiftyMascot />
+
+    <script is:inline>
+      (() => {
+        // 1. Sticky header behavior matching Roofx design
+        const header = document.getElementById('sticky-header');
+        const onScroll = () => {
+          if (!header) return;
+          header.classList.toggle('sticky-menu', window.scrollY >= 80);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 2. Mobile menu drawer toggle
+        const mobileToggler = document.querySelector('.mobile-nav-toggler');
+        const closeBtn = document.querySelector('.mobile-menu .close-btn');
+        const backdrop = document.querySelector('.menu-backdrop');
+        const toggleMobileMenu = (open) => {
+          document.body.classList.toggle('mobile-menu-visible', open);
+        };
+        mobileToggler?.addEventListener('click', () => toggleMobileMenu(true));
+        closeBtn?.addEventListener('click', () => toggleMobileMenu(false));
+        backdrop?.addEventListener('click', () => toggleMobileMenu(false));
+
+        // 3. Scroll-to-top button
+        document.querySelectorAll('.scroll-top').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        // 4. Intercept Roofx forms (hero quote form & newsletter) -> POST /api/contact
+        document.querySelectorAll('form').forEach((form) => {
+          if (form.closest('#swift-ai-widget')) return;
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            let msgBox = form.querySelector('.rv-form-msg');
+            if (!msgBox) {
+              msgBox = document.createElement('div');
+              msgBox.className = 'rv-form-msg';
+              form.appendChild(msgBox);
+            }
+            const inputs = Array.from(form.querySelectorAll('input, textarea, select'));
+            let name = '';
+            let phone = '';
+            let email = '';
+            for (const inp of inputs) {
+              const ph = (inp.placeholder || inp.name || '').toLowerCase();
+              const val = (inp.value || '').trim();
+              if (!val) continue;
+              if (ph.includes('name') || ph.includes('nombre')) name = val;
+              else if (ph.includes('phone') || ph.includes('tel')) phone = val;
+              else if (ph.includes('email') || ph.includes('correo') || val.includes('@')) email = val;
+            }
+            const isNewsletter = !name && !phone && email;
+            if (!isNewsletter && (!name || !phone)) {
+              msgBox.className = 'rv-form-msg err';
+              msgBox.textContent = 'Please enter your name and phone number.';
+              return;
+            }
+            if (isNewsletter && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              msgBox.className = 'rv-form-msg err';
+              msgBox.textContent = 'Please enter a valid email address.';
+              return;
+            }
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn) btn.disabled = true;
+            msgBox.className = 'rv-form-msg';
+            msgBox.textContent = 'Sending...';
+            try {
+              const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                  name: name || 'Newsletter Subscriber',
+                  phone: phone || '(818) 555-0190',
+                  email: email || 'pending@ridgevaleroofing.com',
+                  company: 'Homeowner',
+                  interest: isNewsletter ? 'Roofing Newsletter' : 'Free Roof Inspection / Estimate',
+                  message: isNewsletter
+                    ? `Newsletter subscription from ${email}`
+                    : `Quick callback request from Roofx demo hero form. Name: ${name}, Phone: ${phone}`,
+                  url: window.location.href,
+                  title: document.title,
+                }),
+              });
+              if (res.ok) {
+                form.reset();
+                msgBox.className = 'rv-form-msg ok';
+                msgBox.textContent = isNewsletter
+                  ? 'Thank you for subscribing to Ridgevale Roofing!'
+                  : 'Thank you! Our roofing team will contact you shortly.';
+              } else {
+                const d = await res.json().catch(() => ({}));
+                msgBox.className = 'rv-form-msg err';
+                msgBox.textContent = d.error || 'Could not submit right now. Please try again.';
+              }
+            } catch {
+              msgBox.className = 'rv-form-msg err';
+              msgBox.textContent = 'Connection error. Please try again.';
+            } finally {
+              if (btn) btn.disabled = false;
+            }
+          });
+        });
+
+        // 5. Open Indie mascot when user clicks "Contact" / "Get a Quote" links pointing to #roofx-demo-contact
+        document.querySelectorAll('a[href="#roofx-demo-contact"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.dispatchEvent(new Event('ind:open-mascot'));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

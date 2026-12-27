@@ -1,0 +1,2169 @@
+---
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'desk' }, props: { repName: 'RX' } },
+    { params: { slug: 'ethan' }, props: { repName: 'Ethan Parker' } },
+    { params: { slug: 'noah' }, props: { repName: 'Noah Brooks' } },
+    { params: { slug: 'liam' }, props: { repName: 'Liam Carter' } },
+    { params: { slug: 'mason' }, props: { repName: 'Mason Hayes' } },
+  ];
+}
+
+const { slug } = Astro.params;
+const { repName } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <title>{repName} · Mi Escritorio IA | Ridgevale Roofing</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/media/roofx-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style is:inline>
+      :root {
+        --bg: #f6f6f4;
+        --surface: #ffffff;
+        --ink: #131944;
+        --muted: #5b6066;
+        --border: #e2e2dc;
+        --orange: #fe5d14;
+        --orange-dark: #e04809;
+        --gold: #ffcd05;
+        --dark-bg: #111014;
+        --dark-sidebar: #0d0d11;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Fustat', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        height: 100%;
+      }
+      .rep-shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        min-height: 100dvh;
+      }
+      .rep-shell.dark-mode {
+        background: var(--dark-bg);
+        color: #f8f6ff;
+      }
+      .rep-sidebar {
+        background: var(--dark-sidebar);
+        color: #e6e3df;
+        padding: 22px 16px 18px;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .rep-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 6px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .rep-sidebar-close {
+        display: none;
+        margin-left: auto;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+      }
+      .rep-sidebar-close:hover {
+        background: rgba(240, 74, 35, 0.25);
+        border-color: var(--orange);
+      }
+      .rep-sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 16, 20, 0.58);
+        z-index: 75;
+      }
+      .rep-sidebar-backdrop:not([hidden]) {
+        display: block;
+      }
+      .rep-toast {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 120;
+        max-width: min(420px, calc(100vw - 36px));
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #991b1b;
+        color: #ffffff;
+        border: 1px solid #fca5a5;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .rep-toast[hidden] { display: none; }
+      .rep-toast-close {
+        margin-left: auto;
+        border: none;
+        background: transparent;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        padding: 0 4px;
+        line-height: 1;
+      }
+      .rep-brand img { height: 28px; width: auto; }
+      .rep-brand-pill {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        padding: 3px 7px;
+        border-radius: 6px;
+        background: #2b1812;
+        color: var(--gold);
+        border: 1px solid rgba(240, 74, 35, 0.5);
+        text-transform: uppercase;
+      }
+      .rep-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 18px;
+        flex: 1;
+      }
+      .rep-nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #c2beb8;
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.15s ease;
+      }
+      .rep-nav-btn:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+      }
+      .rep-nav-btn.active {
+        background: linear-gradient(100deg, #3a1a12, #241714);
+        border-color: rgba(240, 74, 35, 0.45);
+        color: #ffffff;
+      }
+      .rep-nav-btn svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .rep-nav-btn.active svg { color: #ff6b45; }
+      .rep-side-footer {
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .rep-profile-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .rep-avatar-init {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 50%;
+        background: #131944;
+        border: 2px solid var(--orange);
+        color: var(--gold);
+        font-weight: 800;
+        font-size: 13px;
+        display: grid;
+        place-items: center;
+      }
+      .rep-profile-chip strong {
+        display: block;
+        font-size: 14px;
+        color: #ffffff;
+      }
+      .rep-profile-chip span {
+        display: block;
+        font-size: 11.5px;
+        color: #a49f99;
+      }
+
+      /* Main Workspace */
+      .rep-main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 100dvh;
+      }
+      .rep-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .rep-shell.dark-mode .rep-topbar {
+        background: transparent;
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+      }
+      .rep-topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .rep-topbar h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .rep-topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .rep-menu-btn {
+        display: none;
+        padding: 7px 11px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .lang-pill {
+        display: inline-flex;
+        padding: 2px;
+        border-radius: 10px;
+        background: #ecece6;
+        border: 1px solid var(--border);
+      }
+      .rep-shell.dark-mode .lang-pill {
+        background: #222024;
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .lang-pill button {
+        border: none;
+        background: transparent;
+        color: #6b7280;
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 5px 9px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .lang-pill button.active {
+        background: var(--orange);
+        color: #ffffff;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 14px;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition: all 0.15s ease;
+      }
+      .btn.primary { background: var(--orange); color: #ffffff; }
+      .btn.primary:hover { background: var(--orange-dark); }
+      .btn.ghost { background: transparent; border-color: var(--border); color: var(--ink); }
+      .btn.ghost:hover { border-color: var(--orange); }
+      .rep-shell.dark-mode .btn.ghost {
+        border-color: rgba(255, 255, 255, 0.16);
+        color: #f3f1ed;
+      }
+      .shift-pill {
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #ecfdf5;
+        color: #047857;
+      }
+      .shift-pill.off { background: #f3f4f6; color: #6b7280; }
+      .rep-shell.dark-mode .shift-pill.off { background: rgba(255,255,255,0.09); color: #d1cdc7; }
+
+      .rep-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .rep-tab { display: none; padding: 22px 24px; }
+      .rep-tab.active { display: block; }
+      #tab-agent.active {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 0;
+        min-height: calc(100dvh - 64px);
+      }
+
+      /* Dark Rio Agent Desk */
+      .rio-desk {
+        position: relative;
+        isolation: isolate;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: radial-gradient(ellipse at 50% 38%, #261712 0%, #151417 48%, #0f0f12 100%);
+        overflow: hidden;
+      }
+      .rio-desk::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: url('/crm/waves.svg') center 46% / 100% 78% no-repeat;
+        opacity: 0.9;
+      }
+      .rio-desk.has-messages::before { opacity: 0.15; }
+      .rio-hero {
+        text-align: center;
+        margin: auto 0 14px;
+        padding: 36px 20px 10px;
+      }
+      .rio-desk.has-messages .rio-hero { display: none; }
+      .rio-emblem {
+        width: 108px;
+        height: 108px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(240, 74, 35, 0.3), rgba(255, 205, 5, 0.08) 65%, transparent);
+        display: grid;
+        place-items: center;
+      }
+      .rio-hero h2 {
+        margin: 0;
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        font-weight: 800;
+        color: #ffffff;
+      }
+      .rio-hero h2 em {
+        font-style: normal;
+        background: linear-gradient(110deg, #fe5d14, #ffcd05);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .rio-hero p {
+        margin: 8px auto 0;
+        max-width: 520px;
+        font-size: 14px;
+        color: #b7b2ac;
+      }
+      .rio-thread {
+        flex: 1;
+        overflow-y: auto;
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .msg-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        max-width: 84%;
+      }
+      .msg-row.user { align-self: flex-end; flex-direction: row-reverse; }
+      .msg-av {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        border-radius: 50%;
+        background: #131944;
+        border: 1.5px solid var(--gold);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .msg-bubble {
+        padding: 13px 16px;
+        border-radius: 16px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .msg-row.assistant .msg-bubble {
+        background: rgba(28, 26, 29, 0.94);
+        border: 1px solid rgba(255, 205, 5, 0.22);
+        color: #f6f4f0;
+        border-top-left-radius: 4px;
+      }
+      .msg-row.user .msg-bubble {
+        background: linear-gradient(135deg, #fe5d14, #e04809);
+        color: #ffffff;
+        border-top-right-radius: 4px;
+      }
+      .msg-meta {
+        display: block;
+        margin-top: 6px;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        opacity: 0.65;
+      }
+      .action-badge {
+        display: inline-block;
+        margin-top: 8px;
+        margin-right: 6px;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(255, 205, 5, 0.16);
+        color: var(--gold);
+        border: 1px solid rgba(255, 205, 5, 0.4);
+      }
+      .draft-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .draft-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid rgba(255, 205, 5, 0.45);
+        background: rgba(240, 74, 35, 0.18);
+        color: #ffffff;
+        font-family: inherit;
+      }
+      .draft-btn:hover { background: var(--orange); border-color: var(--orange); }
+      .draft-btn.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      .rio-bottom {
+        width: 100%;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 10px 20px 26px;
+      }
+      .rio-composer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px 8px 18px;
+        border-radius: 20px;
+        background: linear-gradient(120deg, #252224, #1b191c) padding-box,
+                    linear-gradient(125deg, #fe5d14 0%, #4a3a33 45%, #ffcd05 100%) border-box;
+        border: 1.5px solid transparent;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      }
+      .rio-composer input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 15px;
+        padding: 8px 0;
+      }
+      .rio-composer input::placeholder { color: #a9a39d; }
+      .rio-send {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border-radius: 50%;
+        border: none;
+        background: var(--orange);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+      .rio-send:hover { background: var(--orange-dark); }
+      .rio-chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .rio-chip {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: #e6e2dc;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .rio-chip:hover {
+        border-color: var(--orange);
+        background: rgba(240, 74, 35, 0.18);
+        color: #ffffff;
+      }
+
+      /* Standard CRM Cards, Tables, Kanban, Tasks */
+      .card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .kpi-card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .kpi-card span { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+      .kpi-card strong { display: block; font-size: 26px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .toolbar input, .toolbar select {
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1.5px solid var(--border);
+        font-family: inherit;
+        font-size: 13.5px;
+        background: #ffffff;
+      }
+      .toolbar input { flex: 1; min-width: 200px; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #ecece6; }
+      th { font-size: 11.5px; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+      tbody tr:hover { background: #fafaf7; cursor: pointer; }
+      .stage-pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 800;
+        background: #f3f3ef;
+        color: var(--ink);
+      }
+      .stage-pill.new { background: #fef3c7; color: #92400e; }
+      .stage-pill.contacted { background: #e0f2fe; color: #075985; }
+      .stage-pill.qualified { background: #fff1ed; color: #c2410c; }
+      .stage-pill.proposal { background: #ffedd5; color: #9a3412; }
+      .stage-pill.won { background: #dcfce7; color: #166534; }
+      .stage-pill.lost { background: #fee2e2; color: #991b1b; }
+      .call-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: #fff1ed;
+        color: var(--orange-dark);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 12.5px;
+      }
+      .call-link:hover { background: var(--orange); color: #ffffff; }
+
+      /* Kanban */
+      .kanban-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .kanban-col {
+        background: #efefea;
+        border-radius: 14px;
+        padding: 12px;
+        min-height: 300px;
+      }
+      .kanban-col-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-weight: 800;
+        font-size: 13px;
+      }
+      .kanban-card {
+        background: #ffffff;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+      .kanban-card:hover { border-color: var(--orange); }
+      .kanban-card strong { display: block; font-size: 14px; }
+      .kanban-card small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+      /* Tasks & Timeline */
+      .task-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid #ecece6;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        background: #fafaf8;
+      }
+      .task-item.done { opacity: 0.6; text-decoration: line-through; }
+      .tl-item {
+        display: flex;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid #ecece6;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        background: #fafaf8;
+      }
+      .tl-dot { width: 10px; height: 10px; min-width: 10px; border-radius: 50%; margin-top: 6px; background: var(--orange); }
+
+      /* Drawer & Dialog */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 16, 20, 0.55);
+        display: flex;
+        justify-content: flex-end;
+        z-index: 90;
+      }
+      .drawer-backdrop[hidden] { display: none; }
+      .drawer-panel {
+        width: min(460px, 96vw);
+        background: #ffffff;
+        color: var(--ink);
+        height: 100%;
+        overflow-y: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+      .field label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+      .field input, .field select, .field textarea {
+        padding: 9px 11px;
+        border-radius: 10px;
+        border: 1.5px solid var(--border);
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .note-box {
+        background: #f6f6f4;
+        border-left: 3px solid var(--orange);
+        padding: 9px 12px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        font-size: 13px;
+      }
+      dialog.rep-dlg {
+        border: none;
+        border-radius: 18px;
+        padding: 20px;
+        width: min(440px, 94vw);
+        box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      }
+      dialog.rep-dlg::backdrop { background: rgba(17,16,20,0.55); }
+
+      @media (max-width: 860px) {
+        .rep-shell { grid-template-columns: 1fr; }
+        .rep-sidebar {
+          position: fixed;
+          inset: 0 auto 0 0;
+          width: 260px;
+          z-index: 80;
+          transform: translateX(-100%);
+          transition: transform 0.2s ease;
+        }
+        .rep-sidebar.open { transform: translateX(0); }
+        .rep-sidebar-close { display: inline-flex; }
+        .rep-menu-btn { display: inline-flex; }
+        .rep-topbar { padding: 12px 14px; }
+        .rep-tab { padding: 14px; }
+        .msg-row { max-width: 94%; }
+      }
+      .rep-topbar [hidden] {display:none!important}
+      .msg-bubble {overflow-wrap:anywhere}
+      .shared-notice {display:block;text-align:center;font-size:12px;color:#e0ded9;padding:5px}
+      @media (max-width: 600px) {
+        .rep-topbar {flex-wrap:wrap;gap:8px;padding:10px 12px}
+        .rep-topbar-left,.rep-topbar-actions {flex-wrap:wrap;width:100%;gap:6px}
+        .rep-topbar h1 {font-size:15px;flex:1;min-width:110px}
+        .rep-topbar-actions .btn {padding:7px 9px;font-size:12px}
+        .rep-topbar-actions .lang-pill {margin-right:auto}
+        .toolbar input,.toolbar select {max-width:100%;min-width:0}
+        .rep-main,.rep-content,.rep-tab,.rio-desk {min-width:0}
+      }
+    </style>
+  </head>
+  <body data-rep-slug={slug} data-rep-name={repName}>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="rio-mascot" viewBox="0 0 120 120" fill="none">
+        <defs>
+          <linearGradient id="im-body" x1="22" y1="10" x2="98" y2="108" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2A2F35" />
+            <stop offset="0.55" stop-color="#131944" />
+            <stop offset="1" stop-color="#fe5d14" />
+          </linearGradient>
+          <linearGradient id="im-beak" x1="52" y1="60" x2="68" y2="76" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFCD05" />
+            <stop offset="1" stop-color="#F0A500" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="60" cy="111" rx="26" ry="3.8" fill="#131944" opacity=".28" />
+        <path d="M27 64C17 68 13 80 18 91C22 97 30 96 34 89L36 72Z" fill="#fe5d14" />
+        <path d="M92 63C104 56 112 63 109 76C106 86 96 91 88 86L84 70Z" fill="#fe5d14" />
+        <path d="M31 62C31 40 43 26 60 26C77 26 89 40 89 62V88C89 99 77 106 60 106C43 106 31 99 31 88V62Z" fill="url(#im-body)" />
+        <path d="M40 77C40 69 49 66 60 66C71 66 80 69 80 77V92C80 100 71 105 60 105C49 105 40 100 40 92V77Z" fill="#FFFFFF" />
+        <path d="M51 80L60 73L69 80" stroke="#fe5d14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="60" y="93" text-anchor="middle" fill="#131944" font-family="system-ui, sans-serif" font-weight="900" font-size="11.5" letter-spacing="0.6">RX</text>
+        <rect x="49" y="95.5" width="22" height="2.4" rx="1.2" fill="#FFCD05" />
+        <rect x="25" y="47" width="7" height="14" rx="3.5" fill="#131944" stroke="#fe5d14" stroke-width="1" />
+        <rect x="88" y="47" width="7" height="14" rx="3.5" fill="#131944" stroke="#fe5d14" stroke-width="1" />
+        <circle cx="91.5" cy="54" r="2.1" fill="#FFCD05" />
+        <rect x="35" y="40" width="50" height="24" rx="12" fill="#131944" stroke="#FFCD05" stroke-width="1.8" />
+        <ellipse cx="48.5" cy="52" rx="4.6" ry="5.4" fill="#FFFFFF" />
+        <circle cx="49.8" cy="50.6" r="1.7" fill="#fe5d14" />
+        <ellipse cx="71.5" cy="52" rx="4.6" ry="5.4" fill="#FFFFFF" />
+        <circle cx="72.8" cy="50.6" r="1.7" fill="#fe5d14" />
+        <path d="M54 60C56 58.2 64 58.2 66 60L60 69.5L54 60Z" fill="url(#im-beak)" />
+        <path d="M29 34C29 16 42 7 60 7C78 7 91 16 91 34Z" fill="#FFCD05" stroke="#131944" stroke-width="1.6" />
+        <rect x="23" y="31" width="74" height="6.5" rx="3.25" fill="#fe5d14" stroke="#131944" stroke-width="1.4" />
+        <rect x="51" y="18" width="18" height="10" rx="2.5" fill="#131944" />
+        <text x="60" y="25.8" text-anchor="middle" fill="#FFCD05" font-family="system-ui, sans-serif" font-weight="900" font-size="6.8">RX</text>
+      </symbol>
+    </svg>
+
+    <div class="rep-shell dark-mode" id="rep-shell">
+      <div class="rep-sidebar-backdrop" id="rep-sidebar-backdrop" hidden></div>
+      <!-- EXCLUSIVE SALES REP SIDEBAR (ZERO LINKS TO COMPANY CRM) -->
+      <aside class="rep-sidebar" id="rep-sidebar">
+        <div class="rep-brand">
+          <img src="/media/roofx-logo-light.png" alt="Ridgevale Roofing" />
+          <span class="rep-brand-pill" data-t="brand_pill">MI CRM</span>
+          <button type="button" class="rep-sidebar-close" id="rep-sidebar-close" data-t-aria="btn_close" aria-label="Cerrar">✕</button>
+        </div>
+
+        <nav class="rep-nav" aria-label="Mi CRM">
+          <button type="button" class="rep-nav-btn active" data-tab="agent">
+            <svg viewBox="0 0 24 24"><path d="M10 3c.8 6.4 2.6 8.2 9 9-6.4.8-8.2 2.6-9 9-.8-6.4-2.6-8.2-9-9 6.4-.8 8.2-2.6 9-9Z"/></svg>
+            <span data-t="nav_agent">Mi Agente IA</span>
+          </button>
+          <button type="button" class="rep-nav-btn" data-tab="leads">
+            <svg viewBox="0 0 24 24"><circle cx="10" cy="9" r="3"/><path d="M5 18c.4-5.2 9.6-5.2 10 0"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+            <span data-t="nav_leads">Mis Leads y Contactos</span>
+          </button>
+          <button type="button" class="rep-nav-btn" data-tab="pipeline">
+            <svg viewBox="0 0 24 24"><path d="M6 7v6m6-6v10m6-10v3"/><rect x="2" y="3" width="20" height="18" rx="3"/></svg>
+            <span data-t="nav_pipeline">Mi Pipeline Kanban</span>
+          </button>
+          <button type="button" class="rep-nav-btn" data-tab="tasks">
+            <svg viewBox="0 0 24 24"><path d="m8 12 3 3 9-10M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h9"/></svg>
+            <span data-t="nav_tasks">Mis Tareas y Seguimiento</span>
+          </button>
+          <button type="button" class="rep-nav-btn" data-tab="summary">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></svg>
+            <span data-t="nav_summary">Mi Resumen / Actividad</span>
+          </button>
+        </nav>
+
+        <div class="rep-side-footer">
+          <div class="rep-profile-chip">
+            <div class="rep-avatar-init" id="side-initials">--</div>
+            <div>
+              <strong id="side-name">{repName}</strong>
+              <span id="side-sub">Ridgevale Roofing</span>
+            </div>
+          </div>
+          <button type="button" class="rep-nav-btn" id="btn-pwd-reset" style="margin-top:10px;padding:7px 10px;font-size:12.5px;color:#b8b3ad">
+            <span>Recuperar contraseña</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="rep-main">
+        <header class="rep-topbar">
+          <div class="rep-topbar-left">
+            <button type="button" class="rep-menu-btn" id="rep-menu-btn" aria-controls="rep-sidebar" aria-expanded="false" data-t-aria="btn_menu" aria-label="Menú">☰</button>
+            <h1 id="topbar-title" data-t="nav_agent">Mi Agente IA</h1>
+            <span class="shift-pill off" id="topbar-shift">--</span>
+          </div>
+          <div class="rep-topbar-actions">
+            <div class="lang-pill" role="group" data-t-aria="lbl_language" aria-label="Idioma">
+              <button type="button" data-lang="en">EN</button>
+              <button type="button" class="active" data-lang="es">ES</button>
+            </div>
+            <button type="button" class="btn ghost" id="btn-rep-tour" aria-label="Guía interactiva">? Guía</button>
+            <button type="button" class="btn ghost" id="btn-refresh" data-t="btn_refresh">Actualizar</button>
+            <button type="button" class="btn ghost" id="btn-reset-chat" data-t="btn_new_chat">Nuevo chat</button>
+          </div>
+        </header>
+
+        <main class="rep-content">
+          <!-- TAB 1: MI AGENTE IA (DARK FULL-SCREEN INDIE DESK) -->
+          <section class="rep-tab active" id="tab-agent">
+            <div class="rio-desk" id="rio-desk">
+              <div class="rio-hero">
+                <div class="rio-emblem">
+                  <svg width="86" height="86" aria-hidden="true"><use href="#rio-mascot"/></svg>
+                </div>
+                <h2 id="hero-greeting">Hola, ¿qué revisamos <em>hoy?</em></h2>
+                <p id="hero-sub" data-t="hero_sub">Tu asistente personal de ventas Rio. Pregunta por tus leads, redacta mensajes o pídeme actualizar etapas, notas y tareas.</p>
+              </div>
+
+              <small class="shared-notice" data-t="shared_notice">Chat compartido con administración</small>
+              <div class="rio-thread" id="chat-thread" role="log" aria-live="polite"></div>
+
+              <div class="rio-bottom">
+                <form class="rio-composer" id="chat-form">
+                  <input id="chat-input" type="text" maxlength="800" autocomplete="off" data-t-ph="ph_chat" placeholder="Pregúntale a Rio o pídele actualizar un lead, agregar nota o crear tarea..." />
+                  <button type="submit" class="rio-send" id="chat-send" data-t-aria="btn_send" aria-label="Enviar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+                  </button>
+                </form>
+                <div class="rio-chips" id="chat-chips">
+                  <button type="button" class="rio-chip" data-chip="summary" data-t="chip_summary">Resumen de mi pipeline</button>
+                  <button type="button" class="rio-chip" data-chip="call" data-t="chip_call">¿A quién llamo primero?</button>
+                  <button type="button" class="rio-chip" data-chip="email" data-t="chip_email">Redactar correo de seguimiento</button>
+                  <button type="button" class="rio-chip" data-chip="sms" data-t="chip_sms">Redactar SMS de seguimiento</button>
+                  <button type="button" class="rio-chip" data-chip="tasks" data-t="chip_tasks">Mis tareas pendientes</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: MIS LEADS Y CONTACTOS -->
+          <section class="rep-tab" id="tab-leads">
+            <div class="toolbar">
+              <input id="lead-search" type="search" data-t-ph="ph_lead_search" placeholder="Buscar por nombre, teléfono, correo o ciudad..." />
+              <select id="lead-stage-filter" data-t-aria="lbl_filter_stage" aria-label="Filtrar por etapa">
+                <option value="" data-t="all_stages">Todas las etapas</option>
+                <option value="new" data-t="st_new">Nuevo</option>
+                <option value="contacted" data-t="st_contacted">Contactado</option>
+                <option value="qualified" data-t="st_qualified">Calificado</option>
+                <option value="proposal" data-t="st_proposal">Propuesta</option>
+                <option value="won" data-t="st_won">Ganado</option>
+                <option value="lost" data-t="st_lost">Perdido</option>
+              </select>
+              <button type="button" class="btn primary" id="btn-new-lead" data-t="btn_new_lead">+ Nuevo Lead</button>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-t="th_lead">Lead</th>
+                      <th data-t="th_contact">Teléfono / Correo</th>
+                      <th data-t="th_interest">Interés</th>
+                      <th data-t="th_stage">Etapa</th>
+                      <th data-t="th_sent">Recibido</th>
+                      <th data-t="th_progress">Último avance</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leads-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: MI PIPELINE KANBAN -->
+          <section class="rep-tab" id="tab-pipeline">
+            <div class="kanban-grid" id="kanban-grid"></div>
+          </section>
+
+          <!-- TAB 4: MIS TAREAS Y SEGUIMIENTO -->
+          <section class="rep-tab" id="tab-tasks">
+            <div class="card">
+              <form id="task-form" class="toolbar" style="margin-bottom:0">
+                <input id="task-title" type="text" required maxlength="200" data-t-ph="ph_task_title" placeholder="Nueva tarea de seguimiento (ej. Llamar a Diego mañana 10am)..." />
+                <input id="task-due" type="date" style="flex:0 0 auto" data-t-aria="lbl_due_date" aria-label="Fecha límite" />
+                <button type="submit" class="btn primary" data-t="btn_add_task">Agregar tarea</button>
+              </form>
+            </div>
+            <div class="card">
+              <div id="tasks-list"></div>
+            </div>
+          </section>
+
+          <!-- TAB 5: MI RESUMEN / ACTIVIDAD -->
+          <section class="rep-tab" id="tab-summary">
+            <div class="kpi-grid" id="summary-kpis"></div>
+            <div class="card">
+              <h3 style="margin-top:0" data-t="summary_mem_title">Memoria y Aprendizaje de Rio</h3>
+              <p style="margin-top:-6px;font-size:13px;color:#5b6066" data-t="summary_mem_sub">Lo que tu agente aprendió automáticamente de cada cliente y de tu forma de trabajar.</p>
+              <div id="summary-memories"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0" data-t="summary_tl_title">Mi Actividad Reciente</h3>
+              <div id="summary-timeline"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="rep-toast" id="rep-toast" role="alert" aria-live="assertive" hidden>
+      <span id="rep-toast-msg"></span>
+      <button type="button" class="rep-toast-close" id="rep-toast-close" data-t-aria="btn_close" aria-label="Cerrar">✕</button>
+    </div>
+
+    <!-- LEAD DETAIL DRAWER (NO DELETE, NO REASSIGN) -->
+    <div class="drawer-backdrop" id="lead-drawer" hidden>
+      <div class="drawer-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 id="dr-name" style="margin:0;font-size:20px">Lead</h2>
+          <button type="button" class="btn ghost" id="dr-close" data-t-aria="btn_close" aria-label="Cerrar">✕</button>
+        </div>
+        <div id="dr-contact" style="font-size:13.5px;color:#5b6066"></div>
+        <div id="dr-call-wrap"></div>
+
+        <form id="dr-edit-form">
+          <div class="field">
+            <label for="dr-status" data-t="th_stage">Etapa</label>
+            <select id="dr-status" name="status">
+              <option value="new" data-t="st_new">Nuevo</option>
+              <option value="contacted" data-t="st_contacted">Contactado</option>
+              <option value="qualified" data-t="st_qualified">Calificado</option>
+              <option value="proposal" data-t="st_proposal">Propuesta</option>
+              <option value="won" data-t="st_won">Ganado</option>
+              <option value="lost" data-t="st_lost">Perdido</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dr-priority" data-t="lbl_priority">Prioridad</label>
+            <select id="dr-priority" name="priority">
+              <option value="hot" data-t="pr_hot">Caliente</option>
+              <option value="warm" data-t="pr_warm">Tibio</option>
+              <option value="cold" data-t="pr_cold">Frío</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dr-value" data-t="lbl_value">Valor estimado (USD)</label>
+            <input id="dr-value" name="deal_value" type="number" min="0" step="0.01" />
+          </div>
+          <button type="submit" class="btn primary" style="width:100%" data-t="btn_save">Guardar cambios</button>
+        </form>
+
+        <hr style="border:none;border-top:1px solid #e2e2dc;width:100%" />
+        <h3 style="margin:0;font-size:15px" data-t="lbl_notes">Notas y Avances</h3>
+        <form id="dr-note-form">
+          <div class="field">
+            <textarea id="dr-note-body" rows="3" required data-t-ph="ph_note_body" placeholder="Escribe un avance, resultado de llamada o próximo paso..."></textarea>
+          </div>
+          <button type="submit" class="btn primary" style="width:100%" data-t="btn_add_note">Agregar nota</button>
+        </form>
+        <div id="dr-notes-list"></div>
+      </div>
+    </div>
+
+    <!-- NEW LEAD DIALOG (AUTO-ASSIGNED TO THIS REP) -->
+    <dialog class="rep-dlg" id="new-lead-dlg">
+      <form id="new-lead-form">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0" data-t="btn_new_lead">+ Nuevo Lead</h3>
+          <button type="button" class="btn ghost" id="nl-close" data-t-aria="btn_close" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="field"><label data-t="lbl_name_req">Nombre *</label><input name="name" required maxlength="120" /></div>
+        <div class="field"><label data-t="lbl_phone">Teléfono</label><input name="phone" maxlength="40" /></div>
+        <div class="field"><label data-t="lbl_email">Correo</label><input name="email" type="email" maxlength="160" /></div>
+        <div class="field"><label data-t="lbl_city">Ciudad</label><input name="city" maxlength="100" data-t-ph="ph_city" placeholder="Burbank, CA" /></div>
+        <div class="field"><label data-t="lbl_interest">Interés / Proyecto</label><input name="interest" maxlength="120" data-t-ph="ph_interest" placeholder="ADU / Kitchen Roofing" /></div>
+        <div class="field"><label data-t="lbl_initial_note">Nota inicial</label><textarea name="message" rows="2"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+          <button type="button" class="btn ghost" id="nl-cancel" data-t="btn_cancel">Cancelar</button>
+          <button type="submit" class="btn primary" data-t="btn_save_lead">Guardar Lead</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- PASSWORD RESET DIALOG (REQUEST + CONFIRM ?reset_token=...) -->
+    <dialog class="rep-dlg" id="pwd-reset-dlg">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 id="pr-title" style="margin:0">Recuperar contraseña</h3>
+        <button type="button" class="btn ghost" id="pr-close">✕</button>
+      </div>
+      <form id="pr-forgot-form">
+        <p id="pr-forgot-sub" style="margin:0 0 10px;font-size:13px;color:#5b6066">Ingresa tu correo o usuario y te enviaremos un enlace válido por 1 hora.</p>
+        <div class="field">
+          <label id="pr-email-lbl">Correo o usuario *</label>
+          <input id="pr-email" type="text" required maxlength="180" autocomplete="email" />
+        </div>
+        <output id="pr-forgot-status" style="display:block;font-size:12.5px;margin:8px 0;min-height:1em"></output>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+          <button type="button" class="btn ghost" id="pr-cancel">Cancelar</button>
+          <button type="submit" class="btn primary" id="pr-forgot-submit">Enviar enlace</button>
+        </div>
+      </form>
+      <form id="pr-confirm-form" hidden>
+        <p id="pr-confirm-sub" style="margin:0 0 10px;font-size:13px;color:#5b6066">Crea una nueva contraseña segura (mínimo 8 caracteres).</p>
+        <div class="field">
+          <label id="pr-pass-lbl">Nueva contraseña *</label>
+          <input id="pr-pass" type="password" required minlength="8" maxlength="128" autocomplete="new-password" />
+        </div>
+        <output id="pr-confirm-status" style="display:block;font-size:12.5px;margin:8px 0;min-height:1em"></output>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+          <button type="submit" class="btn primary" id="pr-confirm-submit">Guardar contraseña</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script is:inline src="/crm/rep-turn.js"></script>
+    <script is:inline src="/js/ind-tour.js"></script>
+    <script is:inline>
+      (() => {
+        const pathKey = document.body.dataset.repSlug;
+        const SLUG = pathKey === 'desk' ? new URLSearchParams(location.search).get('id') || '' : pathKey;
+        const INITIAL_NAME = document.body.dataset.repName || '';
+        const API_BASE = `/api/rep-desk/${encodeURIComponent(SLUG)}`;
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+        const STAGES = ['new', 'contacted', 'qualified', 'proposal', 'won', 'lost'];
+
+        function el(tag, attrs = {}, text = '') {
+          const node = document.createElement(tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === undefined || v === null) continue;
+            if (k === 'class') node.className = v;
+            else node.setAttribute(k, String(v));
+          }
+          if (text) node.textContent = text;
+          return node;
+        }
+
+        function makeMascotSvg(size = 32) {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', String(size));
+          svg.setAttribute('height', String(size));
+          svg.setAttribute('aria-hidden', 'true');
+          const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+          use.setAttribute('href', '#rio-mascot');
+          svg.appendChild(use);
+          return svg;
+        }
+
+        const DICT = {
+          es: {
+            page_title_suffix: 'Mi Escritorio IA | Ridgevale Roofing',
+            brand_pill: 'MI CRM',
+            nav_agent: 'Mi Agente IA',
+            nav_leads: 'Mis Leads y Contactos',
+            nav_pipeline: 'Mi Pipeline Kanban',
+            nav_tasks: 'Mis Tareas y Seguimiento',
+            nav_summary: 'Mi Resumen / Actividad',
+            btn_refresh: 'Actualizar',
+            btn_new_chat: 'Nuevo chat',
+            btn_new_lead: '+ Nuevo Lead',
+            btn_add_task: 'Agregar tarea',
+            btn_save: 'Guardar cambios',
+            btn_add_note: 'Agregar nota',
+            btn_cancel: 'Cancelar',
+            btn_save_lead: 'Guardar Lead',
+            btn_close: 'Cerrar',
+            btn_menu: 'Menú',
+            btn_send: 'Enviar',
+            lbl_language: 'Idioma',
+            lbl_filter_stage: 'Filtrar por etapa',
+            lbl_due_date: 'Fecha límite',
+            lbl_name_req: 'Nombre *',
+            lbl_phone: 'Teléfono',
+            lbl_email: 'Correo',
+            lbl_city: 'Ciudad',
+            lbl_interest: 'Interés / Proyecto',
+            lbl_initial_note: 'Nota inicial',
+            ph_chat: 'Pregúntale a Rio o pídele actualizar un lead, agregar nota o crear tarea...',
+            ph_lead_search: 'Buscar por nombre, teléfono, correo o ciudad...',
+            ph_task_title: 'Nueva tarea de seguimiento (ej. Llamar a propietario mañana 10am)...',
+            ph_note_body: 'Escribe un avance, resultado de llamada o próximo paso...',
+            ph_city: 'Burbank, CA',
+            ph_interest: 'ADU / techado de Cocina',
+            all_stages: 'Todas las etapas',
+            hero_sub: 'Tu asistente personal de ventas Rio. Pregunta por tus leads, redacta mensajes o pídeme actualizar etapas, notas y tareas.',
+            chip_summary: 'Resumen de mi pipeline',
+            chip_call: '¿A quién llamo primero?',
+            chip_email: 'Redactar correo de seguimiento',
+            chip_sms: 'Redactar SMS de seguimiento',
+            chip_tasks: 'Mis tareas pendientes',
+            th_lead: 'Lead',
+            th_contact: 'Teléfono / Correo',
+            th_interest: 'Interés',
+            th_stage: 'Etapa',
+            th_sent: 'Recibido',
+            th_progress: 'Último avance',
+            lbl_priority: 'Prioridad',
+            lbl_value: 'Valor estimado (USD)',
+            lbl_notes: 'Notas y Avances',
+            summary_mem_title: 'Memoria y Aprendizaje de Rio',
+            summary_mem_sub: 'Lo que tu agente aprendió automáticamente de cada cliente y de tu forma de trabajar.',
+            summary_tl_title: 'Mi Actividad Reciente',
+            on_shift: 'En turno ahora',
+            off_shift: 'Fuera de turno',
+            st_new: 'Nuevo',
+            st_contacted: 'Contactado',
+            st_qualified: 'Calificado',
+            st_proposal: 'Propuesta',
+            st_won: 'Ganado',
+            st_lost: 'Perdido',
+            pr_hot: 'Caliente',
+            pr_warm: 'Tibio',
+            pr_cold: 'Frío',
+            kpi_leads: 'Mis Leads',
+            kpi_open: 'Abiertos',
+            kpi_calls: 'Intentos de llamada',
+            kpi_tasks: 'Tareas pendientes',
+            empty_leads: 'Aún no tienes leads asignados.',
+            empty_tasks: 'No tienes tareas pendientes.',
+            empty_tl: 'Todavía no hay actividad registrada.',
+            empty_memories: 'Aún no hay aprendizajes guardados. A medida que chatees con Rio o agregues notas, recordará cada detalle.',
+            calls_count: '{n} intentos de llamada',
+            default_interest: 'Consulta',
+            mem_client_fallback: 'Cliente',
+            mem_rep_fallback: 'Mi estilo',
+            mem_forget: 'Olvidar este dato',
+            btn_call_phone: '📞 Llamar ({phone})',
+            btn_sms: '💬 SMS',
+            btn_open_email: '✉️ Abrir en mi correo',
+            btn_send_sms: '💬 Enviar SMS',
+            btn_copy_text: '📋 Copiar texto',
+            btn_copied: '✓ Copiado',
+            email_subject_default: 'Tu proyecto con Ridgevale Roofing',
+            email_subject_followup: 'Seguimiento — Ridgevale Roofing',
+            outreach_email_summary: 'Abrió su correo personal para escribir a {email}',
+            outreach_email_draft_summary: 'Abrió correo personal para {email} — Asunto: {subject}',
+            outreach_sms_summary: 'Abrió SMS para {phone}',
+            action_note_saved: 'Nota guardada ({name})',
+            action_task_created: 'Tarea creada: {title}',
+            learned_prefix: 'Aprendido',
+            typing_msg: 'Rio está escribiendo...',
+            shared_notice: 'Chat compartido con administración',
+            confirm_reset_chat: '¿Archivar el historial para administración e iniciar un chat nuevo?',
+            tl_lead_assigned: 'Lead asignado',
+            tl_lead_contacted: 'Primer contacto',
+            tl_lead_note: 'Nota de avance',
+            tl_call_click: 'Intento de llamada',
+            tl_task: 'Tarea de seguimiento',
+            tl_agent_chat: 'Chat con Rio',
+            err_auth: 'Tu sesión expiró o no tienes permiso para esta acción (401/403). Inicia sesión en el CRM e intenta de nuevo.',
+            err_network: 'Error de conexión. Revisa tu internet e intenta de nuevo.',
+            err_generic: 'No se pudo completar la operación. Intenta de nuevo.',
+          },
+          en: {
+            page_title_suffix: 'My AI Desk | Ridgevale Roofing',
+            brand_pill: 'MY CRM',
+            nav_agent: 'My AI Agent',
+            nav_leads: 'My Leads & Contacts',
+            nav_pipeline: 'My Pipeline Kanban',
+            nav_tasks: 'My Tasks & Follow-Ups',
+            nav_summary: 'My Summary / Activity',
+            btn_refresh: 'Refresh',
+            btn_new_chat: 'New chat',
+            btn_new_lead: '+ New Lead',
+            btn_add_task: 'Add task',
+            btn_save: 'Save changes',
+            btn_add_note: 'Add note',
+            btn_cancel: 'Cancel',
+            btn_save_lead: 'Save Lead',
+            btn_close: 'Close',
+            btn_menu: 'Menu',
+            btn_send: 'Send',
+            lbl_language: 'Language',
+            lbl_filter_stage: 'Filter by stage',
+            lbl_due_date: 'Due date',
+            lbl_name_req: 'Name *',
+            lbl_phone: 'Phone',
+            lbl_email: 'Email',
+            lbl_city: 'City',
+            lbl_interest: 'Interest / Project',
+            lbl_initial_note: 'Initial note',
+            ph_chat: 'Ask Rio or tell me to update a lead, add a note, or create a task...',
+            ph_lead_search: 'Search by name, phone, email, or city...',
+            ph_task_title: 'New follow-up task (e.g. Call homeowner tomorrow 10am)...',
+            ph_note_body: 'Write an update, call outcome, or next step...',
+            ph_city: 'Burbank, CA',
+            ph_interest: 'ADU / Kitchen Roofing',
+            all_stages: 'All stages',
+            hero_sub: 'Your personal Rio sales assistant. Ask about your leads, draft messages, or ask me to update stages, add notes, and create tasks.',
+            chip_summary: 'My pipeline summary',
+            chip_call: 'Who should I call first?',
+            chip_email: 'Draft follow-up email',
+            chip_sms: 'Draft SMS follow-up',
+            chip_tasks: 'My pending tasks',
+            th_lead: 'Lead',
+            th_contact: 'Phone / Email',
+            th_interest: 'Interest',
+            th_stage: 'Stage',
+            th_sent: 'Received',
+            th_progress: 'Latest progress',
+            lbl_priority: 'Priority',
+            lbl_value: 'Estimated value (USD)',
+            lbl_notes: 'Notes & Progress',
+            summary_mem_title: 'Rio Memory & Learning',
+            summary_mem_sub: 'Durable facts your AI agent learned automatically from each client and your sales style.',
+            summary_tl_title: 'My Recent Activity',
+            on_shift: 'On shift now',
+            off_shift: 'Off shift',
+            st_new: 'New',
+            st_contacted: 'Contacted',
+            st_qualified: 'Qualified',
+            st_proposal: 'Proposal',
+            st_won: 'Won',
+            st_lost: 'Lost',
+            pr_hot: 'Hot',
+            pr_warm: 'Warm',
+            pr_cold: 'Cold',
+            kpi_leads: 'My Leads',
+            kpi_open: 'Open',
+            kpi_calls: 'Call attempts',
+            kpi_tasks: 'Open Tasks',
+            empty_leads: 'No leads assigned to you yet.',
+            empty_tasks: 'No pending tasks.',
+            empty_tl: 'No recorded activity yet.',
+            empty_memories: 'No saved memories yet. As you chat with Rio or add notes, it will remember each detail.',
+            calls_count: '{n} call attempts',
+            default_interest: 'Inquiry',
+            mem_client_fallback: 'Client',
+            mem_rep_fallback: 'My style',
+            mem_forget: 'Forget this memory',
+            btn_call_phone: '📞 Call ({phone})',
+            btn_sms: '💬 SMS',
+            btn_open_email: '✉️ Open in my email',
+            btn_send_sms: '💬 Open SMS',
+            btn_copy_text: '📋 Copy text',
+            btn_copied: '✓ Copied',
+            email_subject_default: 'Your project with Ridgevale Roofing',
+            email_subject_followup: 'Follow-up — Ridgevale Roofing',
+            outreach_email_summary: 'Opened personal email to message {email}',
+            outreach_email_draft_summary: 'Opened personal email for {email} — Subject: {subject}',
+            outreach_sms_summary: 'Opened SMS for {phone}',
+            action_note_saved: 'Note saved ({name})',
+            action_task_created: 'Task created: {title}',
+            learned_prefix: 'Learned',
+            typing_msg: 'Rio is typing...',
+            shared_notice: 'Chat shared with management',
+            confirm_reset_chat: 'Archive this chat for management and start a new one?',
+            tl_lead_assigned: 'Lead assigned',
+            tl_lead_contacted: 'First contact',
+            tl_lead_note: 'Progress note',
+            tl_call_click: 'Call attempt',
+            tl_task: 'Follow-up task',
+            tl_agent_chat: 'Chat with Rio',
+            err_auth: 'Your session expired or you do not have permission for this action (401/403). Please sign in to the CRM and try again.',
+            err_network: 'Connection error. Check your internet and try again.',
+            err_generic: 'Could not complete the request. Please try again.',
+          },
+        };
+
+        let lang = (() => {
+          try { return localStorage.getItem('ind_rep_lang') === 'en' ? 'en' : 'es'; } catch { return 'es'; }
+        })();
+        let activeTab = 'agent';
+        let toastTimer = 0;
+        let state = {
+          totals: {}, actorId: '',
+          csrfToken: '',
+          rep: null,
+          leads: [],
+          tasks: [],
+          timeline: [],
+          agent_messages: [],
+          memories: { client: [], rep: [], admin: [] },
+          selectedLeadId: '',
+        };
+
+        function t(k, vars = {}) {
+          let str = (DICT[lang] || DICT.es)[k] || k;
+          for (const [vk, vv] of Object.entries(vars)) {
+            str = str.replaceAll(`{${vk}}`, String(vv));
+          }
+          return str;
+        }
+
+        function showToast(msg) {
+          const box = $('#rep-toast');
+          const text = $('#rep-toast-msg');
+          if (!box || !text) return;
+          text.textContent = String(msg || t('err_generic'));
+          box.hidden = false;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => { box.hidden = true; }, 6500);
+        }
+
+        function showApiError(res, data) {
+          if (res?.status === 401 || res?.status === 403) {
+            showToast(data?.error ? `${t('err_auth')} (${data.error})` : t('err_auth'));
+          } else if (!res || res.status === 0) {
+            showToast(t('err_network'));
+          } else {
+            showToast(data?.error || t('err_generic'));
+          }
+        }
+
+        $('#rep-toast-close')?.addEventListener('click', () => {
+          const box = $('#rep-toast');
+          if (box) box.hidden = true;
+        });
+
+        function openSidebar() {
+          $('#rep-sidebar')?.classList.add('open');
+          const bd = $('#rep-sidebar-backdrop');
+          if (bd) bd.hidden = false;
+          $('#rep-menu-btn')?.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeSidebar() {
+          $('#rep-sidebar')?.classList.remove('open');
+          const bd = $('#rep-sidebar-backdrop');
+          if (bd) bd.hidden = true;
+          $('#rep-menu-btn')?.setAttribute('aria-expanded', 'false');
+        }
+
+        function applyLang() {
+          document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+          const repDisplay = state.rep?.name || INITIAL_NAME;
+          if (repDisplay) document.title = `${repDisplay} · ${t('page_title_suffix')}`;
+          $$('[data-t]').forEach((node) => { node.textContent = t(node.dataset.t); });
+          $$('[data-t-ph]').forEach((node) => { node.setAttribute('placeholder', t(node.dataset.tPh)); });
+          $$('[data-t-aria]').forEach((node) => { node.setAttribute('aria-label', t(node.dataset.tAria)); });
+          $$('.lang-pill button').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+          $('#topbar-title').textContent = t(`nav_${activeTab}`);
+          if (state.rep) renderHeader();
+          renderLeads();
+          renderKanban();
+          renderTasks();
+          renderSummary();
+          if (state.selectedLeadId && !$('#lead-drawer').hidden) {
+            void openLeadDrawer(state.selectedLeadId);
+          }
+        }
+
+        function fmtCa(iso) {
+          if (!iso) return '—';
+          try {
+            const d = new Date(iso);
+            return new Intl.DateTimeFormat(lang === 'es' ? 'es-US' : 'en-US', {
+              timeZone: 'America/Los_Angeles',
+              month: 'short',
+              day: 'numeric',
+              hour: 'numeric',
+              minute: '2-digit',
+            }).format(d) + ' PT';
+          } catch { return String(iso); }
+        }
+
+        async function api(path, opts = {}) {
+          const method = String(opts.method || 'GET').toUpperCase();
+          const headers = { Accept: 'application/json', ...(opts.headers || {}) };
+          if (opts.body && !headers['Content-Type']) {
+            headers['Content-Type'] = 'application/json';
+          }
+          if (!['GET', 'HEAD'].includes(method) && state.csrfToken) {
+            headers['X-CSRF-Token'] = state.csrfToken;
+          }
+          try {
+            const res = await fetch(`${API_BASE}${path}`, {
+              credentials: 'same-origin',
+              ...opts,
+              headers,
+            });
+            const data = await res.json().catch(() => null);
+            return { res, data };
+          } catch {
+            return { res: { ok: false, status: 0 }, data: null };
+          }
+        }
+
+        function switchTab(tab) {
+          activeTab = tab;
+          $$('.rep-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+          $$('.rep-tab').forEach((p) => p.classList.toggle('active', p.id === `tab-${tab}`));
+          $('#rep-shell').classList.toggle('dark-mode', tab === 'agent');
+          $('#topbar-title').textContent = t(`nav_${tab}`);
+          $('#btn-reset-chat').hidden = tab !== 'agent';
+          closeSidebar();
+        }
+
+        function renderHeader() {
+          const r = state.rep;
+          if (!r) return;
+          const first = String(r.name || '').split(/\s+/)[0] || String(r.name || '');
+          const init = String(r.name || 'R').split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() || '').join('');
+          document.title = `${r.name} · ${t('page_title_suffix')}`;
+          $('#side-initials').textContent = init;
+          $('#side-name').textContent = r.name;
+          $('#side-sub').textContent = `${r.shift_start}:00–${r.shift_end}:00 PT`;
+          const sh = $('#topbar-shift');
+          sh.className = `shift-pill${r.on_shift_now ? '' : ' off'}`;
+          sh.textContent = `${r.on_shift_now ? t('on_shift') : t('off_shift')} · ${r.shift_start}:00–${r.shift_end}:00 PT`;
+          const greeting = $('#hero-greeting');
+          if (greeting) {
+            greeting.replaceChildren(
+              document.createTextNode(lang === 'en' ? `Hi ${first}, what shall we review ` : `Hola ${first}, ¿qué revisamos `),
+              el('em', {}, lang === 'en' ? 'today?' : 'hoy?')
+            );
+          }
+        }
+
+        function appendMsg(role, body, meta, message = {}, learned = []) {
+          const thread = $('#chat-thread');
+          $('#rio-desk').classList.add('has-messages');
+          const row = el('div', { class: `msg-row ${role === 'user' ? 'user' : 'assistant'}` });
+          if (role !== 'user') {
+            const av = el('div', { class: 'msg-av' });
+            av.appendChild(makeMascotSvg(32));
+            row.appendChild(av);
+          }
+          const bubble = el('div', { class: 'msg-bubble' });
+          bubble.appendChild(document.createTextNode(String(body || '')));
+          if (role==='assistant') window.renderIndieTurn(bubble,message,{
+            es:lang==='es',api,refresh:()=>loadAll(),repId:state.rep?.id,actorId:state.actorId
+          });
+          for (const item of learned) bubble.append(el('span',{class:'action-badge'},item.fact || ''));
+          if (meta) {
+            bubble.appendChild(el('span', { class: 'msg-meta' }, meta));
+          }
+          row.appendChild(bubble);
+          thread.appendChild(row);
+          thread.scrollTop = thread.scrollHeight;
+        }
+
+        function renderChat() {
+          const thread = $('#chat-thread');
+          thread.replaceChildren();
+          const msgs = state.agent_messages || [];
+          $('#rio-desk').classList.toggle('has-messages', msgs.length > 0);
+          for (const m of msgs) {
+            appendMsg(m.role, m.body, m.role === 'assistant' ? 'Rio · Ridgevale Roofing' : (m.author_username || state.rep?.name || ''),m);
+          }
+        }
+
+        function renderLeads() {
+          const tbody = $('#leads-tbody');
+          tbody.replaceChildren();
+          const q = ($('#lead-search')?.value || '').trim().toLowerCase();
+          const st = $('#lead-stage-filter')?.value || '';
+          const filtered = (state.leads || []).filter((l) => {
+            if (st && l.status !== st) return false;
+            if (!q) return true;
+            return [l.name, l.phone, l.email, l.city, l.interest].filter(Boolean).join(' ').toLowerCase().includes(q);
+          });
+          if (!filtered.length) {
+            const tr = el('tr');
+            const td = el('td', { colspan: '6' }, t('empty_leads'));
+            td.style.color = '#6b7280';
+            td.style.padding = '24px';
+            td.style.textAlign = 'center';
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+          }
+          for (const l of filtered) {
+            const tr = el('tr');
+            const progress = l.latest_note?.body
+              ? l.latest_note.body
+              : l.call_clicks
+                ? t('calls_count', { n: l.call_clicks })
+                : '—';
+
+            const tdName = el('td');
+            tdName.appendChild(el('strong', {}, l.name || '—'));
+            if (l.city) {
+              tdName.appendChild(el('br'));
+              const citySmall = el('small', {}, l.city);
+              citySmall.style.color = '#6b7280';
+              tdName.appendChild(citySmall);
+            }
+
+            const tdContact = el('td');
+            const cleanTel = String(l.phone || '').replace(/[^+\d]/g, '');
+            if (l.phone && cleanTel) {
+              const callLink = el('a', { class: 'call-link', href: `tel:${cleanTel}`, 'data-call-lead': l.id }, `📞 ${l.phone}`);
+              tdContact.append(callLink, el('br'));
+            } else if (l.phone) {
+              tdContact.append(el('span', {}, l.phone), el('br'));
+            }
+            tdContact.appendChild(el('small', {}, l.email || ''));
+
+            const tdInterest = el('td', {}, l.interest || '—');
+
+            const tdStage = el('td');
+            const safeStage = STAGES.includes(l.status) ? l.status : 'new';
+            tdStage.appendChild(el('span', { class: `stage-pill ${safeStage}` }, t('st_' + safeStage)));
+
+            const tdSent = el('td', {}, fmtCa(l.created_at));
+
+            const tdProg = el('td', {}, progress);
+            tdProg.style.maxWidth = '240px';
+
+            tr.append(tdName, tdContact, tdInterest, tdStage, tdSent, tdProg);
+            tr.addEventListener('click', (e) => {
+              if (e.target.closest('[data-call-lead]')) {
+                api(`/leads/${encodeURIComponent(l.id)}/call-click`, { method: 'POST' }).then(({ res, data }) => {
+                  if (!res.ok || !data?.ok) showApiError(res, data);
+                  else void loadAll({ preserveChat: true });
+                });
+                return;
+              }
+              void openLeadDrawer(l.id);
+            });
+            tbody.appendChild(tr);
+          }
+        }
+
+        function renderKanban() {
+          const grid = $('#kanban-grid');
+          grid.replaceChildren();
+          for (const st of STAGES) {
+            const items = (state.leads || []).filter((l) => l.status === st);
+            const col = el('div', { class: 'kanban-col' });
+            const head = el('div', { class: 'kanban-col-head' });
+            head.append(el('span', {}, t('st_' + st)), el('span', {}, String(items.length)));
+            col.appendChild(head);
+            for (const l of items) {
+              const card = el('div', { class: 'kanban-card' });
+              const subText = `${l.interest || t('default_interest')} · ${l.phone || l.email || ''}`;
+              card.append(el('strong', {}, l.name || '—'), el('small', {}, subText));
+              card.addEventListener('click', () => openLeadDrawer(l.id));
+              col.appendChild(card);
+            }
+            grid.appendChild(col);
+          }
+        }
+
+        function renderTasks() {
+          const box = $('#tasks-list');
+          box.replaceChildren();
+          const tasks = state.tasks || [];
+          if (!tasks.length) {
+            const p = el('p', {}, t('empty_tasks'));
+            p.style.color = '#6b7280';
+            box.appendChild(p);
+            return;
+          }
+          for (const tk of tasks) {
+            const row = el('div', { class: `task-item${tk.status === 'done' ? ' done' : ''}` });
+            const left = el('label');
+            left.style.display = 'flex';
+            left.style.gap = '10px';
+            left.style.alignItems = 'center';
+            left.style.cursor = 'pointer';
+            const cb = el('input', { type: 'checkbox' });
+            cb.checked = tk.status === 'done';
+            cb.addEventListener('change', async () => {
+              const { res, data } = await api(`/tasks/${encodeURIComponent(tk.id)}`, {
+                method: 'PATCH',
+                body: JSON.stringify({ status: cb.checked ? 'done' : 'open' }),
+              });
+              if (!res.ok || !data?.ok) {
+                cb.checked = tk.status === 'done';
+                showApiError(res, data);
+                return;
+              }
+              await loadAll({ preserveChat: true });
+            });
+            left.append(cb, document.createTextNode(tk.title || ''));
+            const right = el('small', {}, tk.due_date || '');
+            right.style.color = '#6b7280';
+            row.append(left, right);
+            box.appendChild(row);
+          }
+        }
+
+        function renderSummary() {
+          const kpis = $('#summary-kpis');
+          kpis.replaceChildren();
+          const openLeads = state.totals.open;
+          const openTasks = state.totals.pending;
+          for (const [label, val] of [
+            [t('kpi_leads'), state.totals.assigned],
+            [t('kpi_open'), openLeads],
+            [t('kpi_calls'), state.rep?.call_clicks || 0],
+            [t('kpi_tasks'), openTasks],
+          ]) {
+            const card = el('div', { class: 'kpi-card' });
+            card.append(el('span', {}, label), el('strong', {}, String(val)));
+            kpis.appendChild(card);
+          }
+
+          const memBox = $('#summary-memories');
+          if (memBox) {
+            memBox.replaceChildren();
+            const leadMap = Object.fromEntries((state.leads || []).map((l) => [l.id, l.name]));
+            const allMems = [
+              ...(state.memories?.client || []).map((m) => ({ ...m, label: m.lead_name || leadMap[m.scope_id] || t('mem_client_fallback') })),
+              ...(state.memories?.rep || []).map((m) => ({ ...m, label: state.rep?.name || t('mem_rep_fallback') })),
+            ];
+            if (!allMems.length) {
+              const p = el('p', {}, t('empty_memories'));
+              p.style.color = '#6b7280';
+              memBox.appendChild(p);
+            } else {
+              for (const m of allMems) {
+                const row = el('div', { class: 'task-item' });
+                const left = el('div');
+                const metaDiv = el('div', {}, `${m.label} · ${m.category || ''}`);
+                metaDiv.style.fontSize = '11px';
+                metaDiv.style.fontWeight = '800';
+                metaDiv.style.color = '#fe5d14';
+                metaDiv.style.textTransform = 'uppercase';
+                const factDiv = el('div', {}, m.fact || '');
+                factDiv.style.fontSize = '13.5px';
+                left.append(metaDiv, factDiv);
+
+                const del = el('button', { type: 'button', class: 'btn ghost', title: t('mem_forget'), 'aria-label': t('mem_forget') }, '✕');
+                del.style.padding = '4px 9px';
+                del.addEventListener('click', async () => {
+                  const { res, data } = await api(`/memories/${encodeURIComponent(m.id)}`, { method: 'DELETE' });
+                  if (!res.ok || !data?.ok) {
+                    showApiError(res, data);
+                    return;
+                  }
+                  await loadAll({ preserveChat: true });
+                });
+                row.append(left);
+                if (m.source==='rep_chat') row.append(del);
+                memBox.appendChild(row);
+              }
+            }
+          }
+
+          const tl = $('#summary-timeline');
+          tl.replaceChildren();
+          const items = state.timeline || [];
+          if (!items.length) {
+            const p = el('p', {}, t('empty_tl'));
+            p.style.color = '#6b7280';
+            tl.appendChild(p);
+            return;
+          }
+          for (const item of items.slice(0, 40)) {
+            const row = el('div', { class: 'tl-item' });
+            const dot = el('span', { class: 'tl-dot' });
+            const body = el('div');
+            const typeKey = `tl_${item.type || ''}`;
+            const typeLabel = DICT[lang]?.[typeKey] ? t(typeKey) : (item.type || '');
+            const metaLine = el('div', {}, `${fmtCa(item.at)} · ${typeLabel}`);
+            metaLine.style.fontSize = '11.5px';
+            metaLine.style.color = '#6b7280';
+            const titleEl = el('strong', {}, item.title || '');
+            const detailEl = el('div', {}, item.detail || '');
+            detailEl.style.fontSize = '13px';
+            detailEl.style.color = '#4b5563';
+            body.append(metaLine, titleEl, detailEl);
+            row.append(dot, body);
+            if (item.lead_id) {
+              row.style.cursor = 'pointer';
+              row.addEventListener('click', () => openLeadDrawer(item.lead_id));
+            }
+            tl.appendChild(row);
+          }
+        }
+
+        let drawerVersion = 0;
+        function closeDrawer() {
+          drawerVersion++;
+          state.selectedLeadId = '';
+          $('#lead-drawer').hidden = true;
+          $('#dr-note-body').value = '';
+        }
+        async function openLeadDrawer(leadId) {
+          const version = ++drawerVersion;
+          if (state.selectedLeadId !== leadId) {
+            $('#dr-note-body').value = '';
+            $('#lead-drawer').hidden = true;
+          }
+          state.selectedLeadId = '';
+          const { res, data } = await api(`/leads/${encodeURIComponent(leadId)}`);
+          if (version !== drawerVersion) return;
+          if (!res.ok || data?.lead?.id !== leadId) {
+            showApiError(res, data);
+            return;
+          }
+          const l = data.lead;
+          state.selectedLeadId = l.id;
+          $('#dr-name').textContent = l.name || '—';
+          $('#dr-contact').textContent = [l.email, l.phone, l.city, l.interest].filter(Boolean).join(' · ');
+
+          const callWrap = $('#dr-call-wrap');
+          callWrap.replaceChildren();
+          const btnRow = el('div');
+          btnRow.style.display = 'flex';
+          btnRow.style.flexWrap = 'wrap';
+          btnRow.style.gap = '8px';
+
+          const telClean = String(l.phone || '').replace(/[^+\d]/g, '');
+          if (l.phone && telClean) {
+            const callBtn = el('a', { class: 'call-link', id: 'dr-call-btn', href: `tel:${telClean}` }, t('btn_call_phone', { phone: l.phone }));
+            callBtn.addEventListener('click', () => {
+              api(`/leads/${encodeURIComponent(l.id)}/call-click`, { method: 'POST' }).then(({ res: r, data: d }) => {
+                if (!r.ok || !d?.ok) showApiError(r, d);
+                else void loadAll({ preserveChat: true });
+              });
+            });
+            const smsBtn = el('a', { class: 'call-link', id: 'dr-sms-btn', href: `sms:${telClean}` }, t('btn_sms'));
+            smsBtn.addEventListener('click', () => {
+              api(`/leads/${encodeURIComponent(l.id)}/outreach`, {
+                method: 'POST',
+                body: JSON.stringify({ channel: 'sms', summary: t('outreach_sms_summary', { phone: l.phone }) }),
+              }).then(({ res: r, data: d }) => {
+                if (!r.ok || !d?.ok) showApiError(r, d);
+                else void loadAll({ preserveChat: true });
+              });
+            });
+            btnRow.append(callBtn, smsBtn);
+          }
+          if (l.email) {
+            const subj = encodeURIComponent(t('email_subject_default'));
+            const mailBtn = el('a', { class: 'call-link', id: 'dr-mail-btn', href: `mailto:${encodeURIComponent(l.email)}?subject=${subj}` }, t('btn_open_email'));
+            mailBtn.addEventListener('click', () => {
+              api(`/leads/${encodeURIComponent(l.id)}/outreach`, {
+                method: 'POST',
+                body: JSON.stringify({ channel: 'email', summary: t('outreach_email_summary', { email: l.email }) }),
+              }).then(({ res: r, data: d }) => {
+                if (!r.ok || !d?.ok) showApiError(r, d);
+                else void loadAll({ preserveChat: true });
+              });
+            });
+            btnRow.appendChild(mailBtn);
+          }
+          callWrap.appendChild(btnRow);
+
+          $('#dr-status').value = l.status || 'new';
+          $('#dr-priority').value = l.priority || 'warm';
+          $('#dr-value').value = l.deal_value || 0;
+
+          const notesBox = $('#dr-notes-list');
+          notesBox.replaceChildren();
+          for (const n of l.notes || []) {
+            const div = el('div', { class: 'note-box' });
+            const metaDiv = el('div');
+            metaDiv.style.fontSize = '11px';
+            metaDiv.style.color = '#6b7280';
+            metaDiv.style.marginBottom = '3px';
+            metaDiv.append(el('strong', {}, n.author || ''), document.createTextNode(` · ${fmtCa(n.created_at)}`));
+            const bodyDiv = el('div', {}, n.body || '');
+            div.append(metaDiv, bodyDiv);
+            notesBox.appendChild(div);
+          }
+          $('#lead-drawer').hidden = false;
+        }
+
+        let refreshVersion = 0;
+        async function loadAll(opts = {}) {
+          const version=++refreshVersion;
+          const { preserveChat = false } = opts || {};
+          const { res, data } = await api('/bootstrap');
+          if (!res.ok || !data?.ok) {
+            showApiError(res, data);
+            return false;
+          }
+          for (let page=2; data.hasMore; page++) {
+            const next=await api('/bootstrap?page='+page);
+            if(version!==refreshVersion) return false;
+            if(!next.data?.ok || next.data.rep.id!==data.rep.id) { showApiError(next.res,next.data); return false; }
+            data.leads.push(...next.data.leads);
+            data.tasks.push(...next.data.tasks);
+            data.hasMore=next.data.hasMore;
+          }
+          if(version!==refreshVersion) return false;
+          if (state.selectedLeadId && !data.leads.some(l=>l.id===state.selectedLeadId)) closeDrawer();
+          state.totals=data.totals;
+          state.actorId=data.actor_id;
+          if (data.csrfToken) state.csrfToken = data.csrfToken;
+          state.rep = data.rep;
+          state.leads = data.leads || [];
+          state.tasks = data.tasks || [];
+          state.timeline = data.timeline || [];
+          state.agent_messages = data.agent_messages || [];
+          state.memories = data.memories || { client: [], rep: [], admin: [] };
+          renderHeader();
+          if (!preserveChat || !$('#rio-typing-row') || !state.agent_messages.length) renderChat();
+          renderLeads();
+          renderKanban();
+          renderTasks();
+          renderSummary();
+          return true;
+        }
+
+        async function sendChat(text) {
+          const clean = String(text || '').trim();
+          if (!clean || $('#chat-send').disabled || !state.rep) return;
+          $('#chat-input').value = '';
+          $('#chat-send').disabled = true;
+          appendMsg('user', clean, state.rep?.name || '');
+
+          const thread = $('#chat-thread');
+          const typing = el('div', { class: 'msg-row assistant', id: 'rio-typing-row' });
+          const typingAv = el('div', { class: 'msg-av' });
+          typingAv.appendChild(makeMascotSvg(32));
+          const typingBubble = el('div', { class: 'msg-bubble' }, t('typing_msg'));
+          typingBubble.style.opacity = '0.75';
+          typing.append(typingAv, typingBubble);
+          thread.appendChild(typing);
+          thread.scrollTop = thread.scrollHeight;
+
+          try {
+            const { res, data } = await api('/chat', {
+              method: 'POST',
+              body: JSON.stringify({ question: clean, lang }),
+            });
+            typing.remove();
+            if (res.ok && data?.ok) {
+              appendMsg('assistant', data.assistant_message?.body || '', 'Rio · Ridgevale Roofing', data.assistant_message, data.learned_memories || []);
+              if (data.learned_memories?.length) {
+                await loadAll({ preserveChat: true });
+              }
+            } else {
+              showApiError(res, data);
+              appendMsg('assistant', data?.error || t('err_generic'), 'Rio');
+            }
+          } catch {
+            typing.remove();
+            showToast(t('err_network'));
+            appendMsg('assistant', t('err_network'), 'Rio');
+          } finally {
+            $('#chat-send').disabled = false;
+            $('#chat-input').focus();
+          }
+        }
+
+        // Event bindings
+        $$('.rep-nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        $$('.lang-pill button').forEach((b) => {
+          b.addEventListener('click', () => {
+            lang = b.dataset.lang === 'en' ? 'en' : 'es';
+            try { localStorage.setItem('ind_rep_lang', lang); } catch {}
+            applyLang();
+          });
+        });
+        $('#rep-menu-btn').addEventListener('click', () => {
+          if ($('#rep-sidebar').classList.contains('open')) closeSidebar();
+          else openSidebar();
+        });
+        $('#rep-sidebar-close')?.addEventListener('click', closeSidebar);
+        $('#rep-sidebar-backdrop')?.addEventListener('click', closeSidebar);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if ($('#rep-sidebar')?.classList.contains('open')) {
+              closeSidebar();
+              $('#rep-menu-btn')?.focus();
+            }
+            closeDrawer();
+          }
+        });
+
+        $('#btn-refresh').addEventListener('click', () => loadAll());
+        $('#btn-reset-chat').addEventListener('click', async () => {
+          if (!window.confirm(t('confirm_reset_chat'))) return;
+          const { res, data } = await api('/messages', { method: 'DELETE' });
+          if (!res.ok || !data?.ok) {
+            showApiError(res, data);
+            return;
+          }
+          await loadAll();
+        });
+        $('#chat-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          sendChat($('#chat-input').value);
+        });
+        $$('.rio-chip').forEach((c) => c.addEventListener('click', () => sendChat(c.textContent)));
+        $('#lead-search').addEventListener('input', renderLeads);
+        $('#lead-stage-filter').addEventListener('change', renderLeads);
+
+        $('#dr-close').addEventListener('click', closeDrawer);
+        $('#lead-drawer').addEventListener('click', (e) => { if (e.target.id === 'lead-drawer') closeDrawer(); });
+        $('#dr-edit-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const id=state.selectedLeadId;
+          if (!id) return;
+          const { res, data } = await api(`/leads/${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({
+              status: $('#dr-status').value,
+              priority: $('#dr-priority').value,
+              deal_value: Number($('#dr-value').value || 0),
+            }),
+          });
+          if (!res.ok || !data?.ok) {
+            showApiError(res, data);
+            return;
+          }
+          await loadAll({ preserveChat: true });
+          if (state.selectedLeadId===id) await openLeadDrawer(id);
+        });
+        $('#dr-note-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const body = $('#dr-note-body').value.trim();
+          const id=state.selectedLeadId;
+          if (!body || !id) return;
+          const save=$('#dr-note-form button[type=submit]');
+          if (save.disabled) return;
+          save.disabled=true;
+          const { res, data } = await api(`/leads/${encodeURIComponent(id)}/notes`, {
+            method: 'POST',
+            body: JSON.stringify({ body }),
+          });
+          save.disabled=false;
+          if (!res.ok || !data?.ok) {
+            showApiError(res, data);
+            return;
+          }
+          if (state.selectedLeadId===id && $('#dr-note-body').value.trim()===body) $('#dr-note-body').value = '';
+          await loadAll({ preserveChat: true });
+          if (state.selectedLeadId===id) await openLeadDrawer(id);
+        });
+
+        $('#task-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = $('#task-title').value.trim();
+          if (!title) return;
+          const { res, data } = await api('/tasks', {
+            method: 'POST',
+            body: JSON.stringify({ title, due_date: $('#task-due').value || '' }),
+          });
+          if (!res.ok || !data?.ok) {
+            showApiError(res, data);
+            return;
+          }
+          $('#task-title').value = '';
+          await loadAll({ preserveChat: true });
+        });
+
+        const nlDlg = $('#new-lead-dlg');
+        $('#btn-new-lead').addEventListener('click', () => nlDlg.showModal());
+        $('#nl-close').addEventListener('click', () => nlDlg.close());
+        $('#nl-cancel').addEventListener('click', () => nlDlg.close());
+        $('#new-lead-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const form = e.currentTarget;
+          const fd = new FormData(form);
+          const { res, data } = await api('/leads', {
+            method: 'POST',
+            body: JSON.stringify(Object.fromEntries(fd)),
+          });
+          if (!res.ok || !data?.ok) {
+            showApiError(res, data);
+            return;
+          }
+          form.reset();
+          nlDlg.close();
+          await loadAll({ preserveChat: true });
+        });
+
+        const prDlg = $('#pwd-reset-dlg');
+        const prForgotForm = $('#pr-forgot-form');
+        const prConfirmForm = $('#pr-confirm-form');
+        let repResetToken = new URLSearchParams(location.search).get('reset_token') || '';
+
+        function openPwdReset(mode) {
+          const isEn = lang === 'en';
+          $('#pr-title').textContent = isEn ? 'Password recovery' : 'Recuperar contraseña';
+          $('#pr-forgot-sub').textContent = isEn
+            ? 'Enter your email or username and we will send a link valid for 1 hour.'
+            : 'Ingresa tu correo o usuario y te enviaremos un enlace válido por 1 hora.';
+          $('#pr-email-lbl').textContent = isEn ? 'Email or username *' : 'Correo o usuario *';
+          $('#pr-forgot-submit').textContent = isEn ? 'Send link' : 'Enviar enlace';
+          $('#pr-cancel').textContent = isEn ? 'Cancel' : 'Cancelar';
+          $('#pr-confirm-sub').textContent = isEn
+            ? 'Choose a new secure password (minimum 8 characters).'
+            : 'Crea una nueva contraseña segura (mínimo 8 caracteres).';
+          $('#pr-pass-lbl').textContent = isEn ? 'New password *' : 'Nueva contraseña *';
+          $('#pr-confirm-submit').textContent = isEn ? 'Save password' : 'Guardar contraseña';
+          prForgotForm.hidden = mode !== 'forgot';
+          prConfirmForm.hidden = mode !== 'confirm';
+          $('#pr-forgot-status').textContent = '';
+          $('#pr-confirm-status').textContent = '';
+          if (mode === 'forgot' && state.rep?.email && !$('#pr-email').value) {
+            $('#pr-email').value = state.rep.email;
+          }
+          if (!prDlg.open) prDlg.showModal();
+        }
+
+        $('#btn-pwd-reset')?.addEventListener('click', () => openPwdReset('forgot'));
+        $('#pr-close')?.addEventListener('click', () => prDlg.close());
+        $('#pr-cancel')?.addEventListener('click', () => prDlg.close());
+
+        prForgotForm?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = $('#pr-forgot-submit');
+          const out = $('#pr-forgot-status');
+          btn.disabled = true;
+          out.textContent = '';
+          try {
+            const res = await fetch('/api/crm/auth/forgot', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ email: $('#pr-email').value.trim(), lang }),
+            });
+            const data = await res.json().catch(() => ({}));
+            out.style.color = res.ok && data.ok ? '#047857' : '#b91c1c';
+            const note = data.emailConfigured === false
+              ? (lang === 'en' ? ' (Note: RESEND_API_KEY not configured yet.)' : ' (Nota: RESEND_API_KEY aún no está configurado.)')
+              : '';
+            out.textContent = (data.message || data.error || 'Error') + note;
+          } catch {
+            out.style.color = '#b91c1c';
+            out.textContent = lang === 'en' ? 'Connection error.' : 'Error de conexión.';
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        prConfirmForm?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = $('#pr-confirm-submit');
+          const out = $('#pr-confirm-status');
+          btn.disabled = true;
+          out.textContent = '';
+          try {
+            const res = await fetch('/api/crm/auth/reset', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ token: repResetToken, password: $('#pr-pass').value, lang }),
+            });
+            const data = await res.json().catch(() => ({}));
+            out.style.color = res.ok && data.ok ? '#047857' : '#b91c1c';
+            out.textContent = data.message || data.error || 'Error';
+            if (res.ok && data.ok) {
+              repResetToken = '';
+              history.replaceState({}, '', location.pathname);
+              setTimeout(() => prDlg.close(), 1400);
+            }
+          } catch {
+            out.style.color = '#b91c1c';
+            out.textContent = lang === 'en' ? 'Connection error.' : 'Error de conexión.';
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        const REP_TOUR_STEPS = [
+          {
+            selector: '[data-tab="agent"]',
+            titleEs: 'Tu Asistente Personal: Rio IA',
+            titleEn: 'Your Personal Assistant: Rio AI',
+            bodyEs: 'Pregúntale a quién llamar primero, pídele redactar correos o SMS en 1 clic, o dile que actualice etapas, notas y tareas por ti.',
+            bodyEn: 'Ask who to call first, draft 1-click emails or SMS, or ask Rio to update stages, notes, and tasks for you.',
+          },
+          {
+            selector: '#chat-chips',
+            titleEs: 'Atajos rápidos',
+            titleEn: 'Quick shortcuts',
+            bodyEs: 'Pulsa cualquier chip para pedir el resumen de tu pipeline, redactar un correo o SMS listo para enviar, o ver tus tareas.',
+            bodyEn: 'Tap any chip for an instant pipeline summary, ready-to-send email/SMS draft, or your open tasks.',
+          },
+          {
+            selector: '[data-tab="leads"]',
+            titleEs: 'Mis Leads y Contactos',
+            titleEn: 'My Leads & Contacts',
+            bodyEs: 'Aquí ves únicamente los clientes asignados a ti. Puedes llamar, enviar SMS/correo, cambiar etapa, sumar notas o cargar leads propios.',
+            bodyEn: 'See only your assigned homeowners. Call, text/email, update stages, log notes, or add your own leads.',
+          },
+          {
+            selector: '[data-tab="pipeline"]',
+            titleEs: 'Mi Pipeline Kanban',
+            titleEn: 'My Pipeline Kanban',
+            bodyEs: 'Revisa de un vistazo en qué etapa está cada proyecto para no dejar enfriar ninguna oportunidad.',
+            bodyEn: 'Scan every project by stage so no opportunity goes cold.',
+          },
+          {
+            selector: '[data-tab="tasks"]',
+            titleEs: 'Mis Tareas y Seguimiento',
+            titleEn: 'My Tasks & Follow-Ups',
+            bodyEs: 'Organiza tus llamadas y recordatorios pendientes con fecha límite.',
+            bodyEn: 'Keep track of upcoming calls and follow-up reminders with due dates.',
+          },
+          {
+            selector: '[data-tab="summary"]',
+            titleEs: 'Mi Resumen y Memoria IA',
+            titleEn: 'My Summary & AI Memory',
+            bodyEs: 'Consulta tus números, tu actividad reciente y lo que Rio aprendió automáticamente de cada cliente.',
+            bodyEn: 'Review your KPIs, recent activity, and everything Rio learned about each client.',
+          },
+          {
+            selector: '#btn-rep-tour',
+            titleEs: 'Repite esta guía cuando quieras',
+            titleEn: 'Replay this tour anytime',
+            bodyEs: 'Pulsa «? Guía» en el encabezado para volver a ver este recorrido.',
+            bodyEn: 'Click "? Tour" in the top bar anytime to review this walkthrough.',
+          },
+        ];
+
+        function syncRepTourBtn() {
+          const b = $('#btn-rep-tour');
+          if (b) b.textContent = lang === 'en' ? '? Tour' : '? Guía';
+        }
+        syncRepTourBtn();
+        $$('.lang-pill button').forEach((b) => b.addEventListener('click', () => setTimeout(syncRepTourBtn, 20)));
+        $('#btn-rep-tour')?.addEventListener('click', () => {
+          window.INDTour?.start(`ind_rep_${SLUG}_v1`, { steps: REP_TOUR_STEPS, lang, force: true });
+        });
+
+        applyLang();
+        loadAll();
+        if (repResetToken) openPwdReset('confirm');
+        else setTimeout(() => window.INDTour?.start(`ind_rep_${SLUG}_v1`, { steps: REP_TOUR_STEPS, lang, force: false }), 750);
+      })();
+    </script>
+  </body>
+</html>
