@@ -16,7 +16,7 @@ function getPtTzNameForOffsetDays(now, offsetDays) {
 
 /**
  * Real-time California Business Hours status (America/Los_Angeles).
- * Open: Monday–Friday, 08:00 AM – 06:00 PM PT (PST/PDT). Closed Saturday & Sunday.
+ * Open: Monday–Sunday, 08:00 AM – 08:00 PM PT (PST/PDT).
  */
 function getCaliforniaBusinessStatus(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -29,30 +29,23 @@ function getCaliforniaBusinessStatus(now = new Date()) {
   }).formatToParts(now);
 
   const get = (type) => parts.find((p) => p.type === type)?.value || '';
-  const weekday = get('weekday');
   const hourRaw = Number(get('hour'));
   const hour = hourRaw === 24 ? 0 : hourRaw;
   const minute = get('minute');
   const tz = get('timeZoneName') || 'PT';
-  const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekday);
-  const isOpen = isWeekday && hour >= 8 && hour < 18;
+  const isOpen = hour >= 8 && hour < 20;
 
   const ampm = hour >= 12 ? 'PM' : 'AM';
   const h12 = hour % 12 === 0 ? 12 : hour % 12;
   const currentTimePt = `${h12}:${minute} ${ampm} ${tz}`;
 
-  let nextOpenEn = 'the next business day at 8:00 AM PT';
-  let nextOpenEs = 'el próximo día hábil a las 8:00 AM PT';
-  if (isWeekday && hour < 8) {
+  let nextOpenEn = 'tomorrow at 8:00 AM PT';
+  let nextOpenEs = 'mañana a las 8:00 AM PT';
+  if (hour < 8) {
     const targetTz = getPtTzNameForOffsetDays(now, 0);
     nextOpenEn = `today at 8:00 AM ${targetTz}`;
     nextOpenEs = `hoy a las 8:00 AM ${targetTz}`;
-  } else if ((weekday === 'Fri' && hour >= 18) || weekday === 'Sat' || weekday === 'Sun') {
-    const offsetDays = weekday === 'Fri' ? 3 : weekday === 'Sat' ? 2 : 1;
-    const targetTz = getPtTzNameForOffsetDays(now, offsetDays);
-    nextOpenEn = `Monday at 8:00 AM ${targetTz}`;
-    nextOpenEs = `el lunes a las 8:00 AM ${targetTz}`;
-  } else if (isWeekday && hour >= 18) {
+  } else if (hour >= 20) {
     const targetTz = getPtTzNameForOffsetDays(now, 1);
     nextOpenEn = `tomorrow at 8:00 AM ${targetTz}`;
     nextOpenEs = `mañana a las 8:00 AM ${targetTz}`;
@@ -61,8 +54,8 @@ function getCaliforniaBusinessStatus(now = new Date()) {
   return {
     isOpen,
     currentTimePt,
-    hoursEn: 'Monday–Friday, 8:00 AM – 6:00 PM PT',
-    hoursEs: 'lunes a viernes, de 8:00 AM a 6:00 PM PT',
+    hoursEn: 'Monday–Sunday, 8:00 AM – 8:00 PM PT',
+    hoursEs: 'lunes a domingo, de 8:00 AM a 8:00 PM PT',
     nextOpenEn,
     nextOpenEs,
   };
