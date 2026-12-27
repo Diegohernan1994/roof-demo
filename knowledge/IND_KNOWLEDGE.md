@@ -8,25 +8,24 @@
 - **Email:** hello@ridgevaleroofing.com
 - **Business Hours (California PT):** Monday–Friday, 8:00 AM – 6:00 PM PT (`America/Los_Angeles`). Closed Saturdays and Sundays.
 
-## Core Roofing Services
-1. **Complete Roof Replacement:** Full tear-off, deck inspection, synthetic underlayment, flashing, ventilation, and new roofing system installation.
-2. **Roof Repair & Leak Detection:** Fast diagnosis and repair of active leaks, cracked tiles, missing shingles, flashing failures, and ponding water on flat roofs.
-3. **Storm & Hail Damage Restoration:** Emergency tarping, thorough photo documentation, and restoration guidance.
-4. **Asphalt Shingle Roofing:** Architectural and cool-roof shingle systems built for California sun and heat.
-5. **Clay & Concrete Tile Roofing:** Classic Southern California tile replacement, underlayment lift-and-relay, and mortar ridge caps.
-6. **Metal & Flat (TPO / Torch-Down) Roofing:** Energy-efficient standing seam metal and commercial-grade low-slope membranes.
-7. **Gutter Installation & Roof Maintenance:** Seamless gutters, downspouts, roof tune-ups, and preventive inspections.
+## Core Roofing Services (aligned with U.S. Best Roofing service catalog)
+1. **Flat Roof Services:** Specialized installation, leak repair, ponding water mitigation, and preventive maintenance for residential and commercial flat/low-slope roofs (TPO, modified bitumen, torch-down, and roof coatings). Built to handle sun exposure, heavy rain, and storm damage.
+2. **Shingles Roof Installation Services:** Complete asphalt and composite architectural shingle roof installations—from old-roof tear-off and deck inspection to synthetic underlayment, flashing, ventilation, and cool-roof shingle installation designed for curb appeal and California heat.
+3. **Roof Inspection Services:** Thorough professional assessments checking shingles/tiles, flashing, valleys, penetrations, drainage, structural wear, active leaks, and storm impact. Early detection prevents costly repairs and supports real-estate or maintenance planning.
+4. **Clay Tile Roof Services:** Expert installation, repair, and restoration for durable clay tile roofs, including cracked tile replacement, mortar ridge caps, flashing upgrades, and full underlayment lift-and-relay tailored for Southern California homes.
+5. **Wood Shake Replacement:** Specialized replacement and upgrade of aging or weathered wood shake roofs—removing deteriorated shakes, inspecting roof decking, and installing durable, fire-conscious, modern roofing alternatives while protecting home architecture.
+6. **Metal Roofing Services:** Durable, energy-efficient, and stylish metal roofing installations (including standing seam and ribbed panels) engineered for long lifespan, heat reflection, high wind resistance, and low maintenance.
 
 ## Free Roof Inspection & Estimate Process
-1. **Schedule an Inspection:** Homeowner shares their city, roof issue/project, and preferred contact method.
-2. **On-Site Evaluation:** A roofing advisor inspects shingles/tiles, flashing, ventilation, gutters, and attic signs.
-3. **Clear Written Proposal:** Transparent scope of work, material options, and timeline discussed during the consultation.
-4. **Clean Installation & Final Walkthrough:** Licensed crew protects landscaping, completes installation, cleans debris with magnet sweep, and reviews workmanship.
+1. **Share Your Needs:** Homeowner tells us their city, roof type/issue, and preferred contact method.
+2. **On-Site Roof Evaluation:** A roofing advisor inspects the roof surface, flashing, ventilation, drainage, and signs of wear or leaks.
+3. **Clear Written Proposal:** Transparent scope of work, material options, and expected timeline reviewed during the consultation.
+4. **Clean Installation & Final Walkthrough:** Licensed crew protects landscaping, completes installation, performs a full debris & magnet sweep, and walks through the finished roof.
 
 ## Service Areas (Greater Los Angeles & San Fernando Valley)
-Encino, Sherman Oaks, Studio City, Burbank, Glendale, Pasadena, Woodland Hills, Calabasas, Tarzana, Van Nuys, North Hollywood, Reseda, Santa Monica, Beverly Hills, West Hollywood, Los Angeles, and surrounding communities.
+Encino, Sherman Oaks, Studio City, Burbank, Glendale, Pasadena, Woodland Hills, Calabasas, Tarzana, Van Nuys, North Hollywood, Reseda, Santa Monica, Beverly Hills, West Hollywood, Los Angeles, and surrounding Southern California communities.
 
 ## Financing & Pricing Policy
-- Every roof is unique in size, pitch, material, access, and underlayment condition.
-- Never invent exact dollar quotes, per-square-foot prices, or APR percentages.
-- Explain warmly that an advisor provides exact pricing and available financing options after inspecting the roof.
+- Every roof is unique in size, pitch, material, layers, access, and decking condition.
+- Never invent exact dollar quotes, per-square-foot prices, or loan APR percentages.
+- Explain warmly that an advisor provides exact written pricing and available financing options after inspecting the roof.

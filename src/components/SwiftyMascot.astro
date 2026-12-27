@@ -250,7 +250,7 @@
         <span style="animation-delay:400ms">today?</span>
       </h2>
       <div class="askb__sub" id="askb-sub">
-        I’m <strong>Rio</strong>—ask about kitchen roofing, ADUs, home additions, exteriors, design &amp; permits, or HFS financing.
+        I’m <strong>Rio</strong>—ask about flat roofs, shingles, clay tile, wood shake replacement, metal roofing, or roof inspections.
       </div>
     </div>
 
@@ -266,8 +266,8 @@
 
     <!-- Quick Prompt Chips -->
     <div class="askb__chips" id="swift-ai-chips">
-      <button type="button" class="askb__chip">Kitchen &amp; bathroom roofing</button>
-      <button type="button" class="askb__chip">ADU plans, permits &amp; financing</button>
+      <button type="button" class="askb__chip">Flat roof, shingles &amp; clay tile</button>
+      <button type="button" class="askb__chip">Roof inspection &amp; wood shake</button>
     </div>
 
     <!-- Always-visible Quick Action Strip -->
@@ -287,7 +287,7 @@
         <button type="button" class="handoff-hide" id="why-ai-hide-btn" aria-label="Hide panel">×</button>
       </div>
       <ul class="why-ai-list" id="why-ai-list">
-        <li><strong>Instant answers 24/7:</strong> No waiting for business hours—get clarity on kitchens, ADUs, additions, exteriors, permits, and HFS financing in seconds.</li>
+        <li><strong>Instant answers 24/7:</strong> No waiting for business hours—get clarity on flat roofs, shingles, clay tile, wood shake replacement, metal roofing, and roof inspections in seconds.</li>
         <li><strong>Zero guesswork:</strong> Rio stays strictly inside Ridgevale Roofing’s official info so every answer is accurate and on-topic.</li>
         <li><strong>Skip repeating yourself:</strong> When you book a consultation, our team receives a clean summary so we can focus right away on your project scope and options.</li>
         <li><strong>Fast homeowner support:</strong> Get immediate clarity on timelines, permits, and next steps from Ridgevale Roofing in Los Angeles.</li>
@@ -532,8 +532,8 @@
     const subEl = document.querySelector<HTMLElement>('#askb-sub');
     if (subEl) {
       subEl.innerHTML = spanish
-        ? 'Soy <strong>Rio</strong>—pregúntame sobre cocinas, ADUs, ampliaciones, exteriores, diseño y permisos, o financiamiento HFS.'
-        : 'I’m <strong>Rio</strong>—ask about kitchen roofing, ADUs, home additions, exteriors, design &amp; permits, or HFS financing.';
+        ? 'Soy <strong>Rio</strong>—pregúntame sobre techos planos, tejas asfálticas, teja de barro, reemplazo de madera (wood shake), techos metálicos o inspecciones.'
+        : 'I’m <strong>Rio</strong>—ask about flat roofs, shingles, clay tile, wood shake replacement, metal roofing, or roof inspections.';
     }
     const teaserEyebrow = document.querySelector<HTMLElement>('.teaser-eyebrow-text');
     if (teaserEyebrow) {
@@ -548,8 +548,8 @@
       teaserText.textContent = copy('Hi! What shall we build today?', '¡Hola! ¿Qué proyecto quieres construir hoy?');
     }
     const chipEls = Array.from(document.querySelectorAll<HTMLButtonElement>('#swift-ai-chips .askb__chip'));
-    if (chipEls[0]) chipEls[0].textContent = copy('Roof replacement & leak repair', 'techado de cocina y baño');
-    if (chipEls[1]) chipEls[1].textContent = copy('Free roof inspection & estimate', 'Inspección y presupuesto gratis');
+    if (chipEls[0]) chipEls[0].textContent = copy('Flat roof, shingles & clay tile', 'Techos planos, tejas y barro');
+    if (chipEls[1]) chipEls[1].textContent = copy('Roof inspection & wood shake', 'Inspección y reemplazo de madera');
     const plusFileLabel = document.querySelector<HTMLElement>('[data-plus-label="file"]');
     if (plusFileLabel) plusFileLabel.textContent = copy('Import text (.txt, .md)', 'Importar texto (.txt, .md)');
     const plusTplLabel = document.querySelector<HTMLElement>('[data-plus-label="template"]');
@@ -604,13 +604,13 @@
     if (whyAiList) {
       const items = spanish
         ? [
-            ['Respuesta inmediata 24/7:', ' Sin esperar horario comercial—conoce nuestros servicios de cocinas, ADUs, ampliaciones, exteriores, permisos y financiamiento HFS en segundos.'],
+            ['Respuesta inmediata 24/7:', ' Sin esperar horario comercial—conoce nuestros servicios de techos planos, tejas asfálticas, teja de barro, reemplazo de wood shake, techos metálicos e inspecciones en segundos.'],
             ['Sin inventos:', ' Rio responde únicamente con información oficial de Ridgevale Roofing, precisa y directa al tema.'],
             ['Sin repetir tu historia:', ' Al agendar tu consulta, nuestro equipo recibe un resumen claro para enfocarnos de inmediato en tu proyecto y opciones.'],
             ['Atención rápida para propietarios:', ' Obtén claridad inmediata sobre alcances, tiempos y próximos pasos con Ridgevale Roofing en Los Ángeles.'],
           ]
         : [
-            ['Instant answers 24/7:', ' No waiting for business hours—get clarity on kitchens, ADUs, additions, exteriors, permits, and HFS financing in seconds.'],
+            ['Instant answers 24/7:', ' No waiting for business hours—get clarity on flat roofs, shingles, clay tile, wood shake replacement, metal roofing, and roof inspections in seconds.'],
             ['Zero guesswork:', ' Rio stays strictly inside Ridgevale Roofing’s official info so every answer is accurate and on-topic.'],
             ['Skip repeating yourself:', ' When you book a consultation, our team receives a clean summary so we can focus right away on your project scope and options.'],
             ['Fast homeowner support:', ' Get immediate clarity on timelines, permits, and next steps from Ridgevale Roofing in Los Angeles.'],
@@ -1006,8 +1006,8 @@
       else if (act === 'template' && area) {
         if (!area.value.trim()) {
           area.value = copy(
-            'Tell Rio about my roofing project:\n• Project type (Kitchen, Bath, ADU, Addition): \n• City in Los Angeles: ',
-            'Cuéntale a Rio sobre mi proyecto de techado:\n• Tipo de proyecto (Cocina, Baño, ADU, Ampliación): \n• Ciudad en Los Ángeles: '
+            'Tell Rio about my roofing project:\n• Service (Flat Roof, Shingles, Inspection, Clay Tile, Wood Shake, Metal): \n• City: ',
+            'Cuéntale a Rio sobre mi proyecto de techo:\n• Servicio (Plano, Tejas asfálticas, Inspección, Teja de barro, Wood shake, Metálico): \n• Ciudad: '
           );
         }
         syncBarState();
