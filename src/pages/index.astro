@@ -76,15 +76,21 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
       img[src=""] {
         display: none !important;
       }
-      /* Ensure Ridgevale SVG logo is ALWAYS sharp & visible on desktop and sticky headers */
+      /* Ensure Ridgevale SVG logo has explicit size & visibility on desktop + sticky headers */
       .logo.different-logo img,
       .logo.d-none img,
       .logo img {
-        max-height: 44px;
-        width: auto;
+        width: 184px !important;
+        height: 44px !important;
+        max-height: 44px !important;
+        display: block !important;
+        object-fit: contain !important;
       }
       #sticky-header:not(.sticky-menu) .logo.different-logo {
-        display: block !important;
+        display: flex !important;
+        align-items: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
       }
       #sticky-header:not(.sticky-menu) .logo.d-none {
         display: none !important;
@@ -93,7 +99,19 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
         display: none !important;
       }
       #sticky-header.sticky-menu .logo.d-none {
-        display: block !important;
+        display: flex !important;
+        align-items: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+      /* Hide all dropdown submenus cleanly */
+      .navigation .sub-menu,
+      .dropdown-btn {
+        display: none !important;
+      }
+      .navigation > li.menu-item-has-children > a::after {
+        display: none !important;
+        content: none !important;
       }
       /* Show all Latest Projects thumbnails & descriptions clearly */
       .rv-project-card {
