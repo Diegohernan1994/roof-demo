@@ -2,9 +2,9 @@
   <defs>
     <linearGradient id="ribbon">
       <stop stop-color="#f04a23" stop-opacity=".26"/>
-      <stop offset=".32" stop-color="#ffcd05" stop-opacity=".05"/>
+      <stop offset=".32" stop-color="#fe5d14" stop-opacity=".05"/>
       <stop offset=".65" stop-color="#f04a23" stop-opacity=".035"/>
-      <stop offset="1" stop-color="#ffcd05" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#fe5d14" stop-opacity=".22"/>
     </linearGradient>
   </defs>
   <g fill="none" stroke="url(#ribbon)" stroke-width=".65">

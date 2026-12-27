@@ -27,7 +27,7 @@
         pointer-events: none;
         border-radius: 12px;
         border: 2.5px solid #fe5d14;
-        box-shadow: 0 0 0 9999px rgba(20, 22, 26, 0.58), 0 0 0 4px rgba(255, 205, 5, 0.45);
+        box-shadow: 0 0 0 9999px rgba(20, 22, 26, 0.58), 0 0 0 4px rgba(254, 93, 20, 0.45);
         transition: top 0.24s ease, left 0.24s ease, width 0.24s ease, height 0.24s ease;
       }
       .ind-tour-pop {
@@ -100,7 +100,7 @@
       .ind-tour-progress > i {
         display: block;
         height: 100%;
-        background: linear-gradient(90deg, #fe5d14, #ffcd05);
+        background: linear-gradient(90deg, #fe5d14, #fe5d14);
         transition: width 0.25s ease;
       }
       .ind-tour-foot {

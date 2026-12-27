@@ -74,16 +74,16 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
                   <path d="M31 62C31 40 43 26 60 26C77 26 89 40 89 62V88C89 99 77 106 60 106C43 106 31 99 31 88V62Z" fill="#131944" />
                   <path d="M40 77C40 69 49 66 60 66C71 66 80 69 80 77V92C80 100 71 105 60 105C49 105 40 100 40 92V77Z" fill="#FFFFFF" />
                   <text x="60" y="92" text-anchor="middle" fill="#131944" font-family="system-ui, sans-serif" font-weight="900" font-size="11.5">RX</text>
-                  <rect x="35" y="40" width="50" height="24" rx="12" fill="#131944" stroke="#FFCD05" stroke-width="2" />
+                  <rect x="35" y="40" width="50" height="24" rx="12" fill="#131944" stroke="#fe5d14" stroke-width="2" />
                   <ellipse cx="48.5" cy="52" rx="4.6" ry="5.4" fill="#FFFFFF" />
                   <circle cx="49.8" cy="50.6" r="1.7" fill="#fe5d14" />
                   <ellipse cx="71.5" cy="52" rx="4.6" ry="5.4" fill="#FFFFFF" />
                   <circle cx="72.8" cy="50.6" r="1.7" fill="#fe5d14" />
-                  <path d="M54 60C56 58.2 64 58.2 66 60L60 69.5L54 60Z" fill="#FFCD05" />
-                  <path d="M29 34C29 16 42 7 60 7C78 7 91 16 91 34Z" fill="#FFCD05" stroke="#131944" stroke-width="1.8" />
-                  <rect x="23" y="31" width="74" height="6.5" rx="3.25" fill="#fe5d14" stroke="#131944" stroke-width="1.4" />
+                  <path d="M54 60C56 58.2 64 58.2 66 60L60 69.5L54 60Z" fill="#fe5d14" />
+                  <path d="M29 34C29 16 42 7 60 7C78 7 91 16 91 34Z" fill="#fe5d14" stroke="#131944" stroke-width="1.8" />
+                  <rect x="23" y="31" width="74" height="6.5" rx="3.25" fill="#131944" stroke="#ffffff" stroke-width="1.2" />
                   <rect x="50" y="17" width="20" height="11" rx="2.5" fill="#131944" />
-                  <text x="60" y="25.5" text-anchor="middle" fill="#FFCD05" font-family="system-ui, sans-serif" font-weight="900" font-size="7">RX</text>
+        <text x="60" y="25.5" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="7">RX</text>
                 </svg>
               </div>
               <div>
@@ -245,7 +245,7 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
         --muted: #5c646c;
         --orange: #fe5d14;
         --orange-dark: #e04809;
-        --gold: #ffcd05;
+        --gold: #fe5d14;
         --surface: #f6f6f4;
         --border: #e2e2dc;
         --white: #ffffff;
@@ -443,7 +443,7 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
       }
       .auth-form input:focus {
         border-color: var(--orange);
-        box-shadow: 0 0 0 3px rgba(240, 74, 35, 0.14);
+        box-shadow: 0 0 0 3px rgba(254, 93, 20, 0.14);
       }
       .btn-primary {
         height: 46px;
@@ -540,7 +540,7 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
         height: 20px;
         padding: 0 6px;
         border-radius: 999px;
-        background: rgba(240, 74, 35, 0.14);
+        background: rgba(254, 93, 20, 0.14);
         color: var(--orange-dark);
         font-size: 0.72rem;
         font-weight: 800;
@@ -856,7 +856,7 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
         const svg = el('svg', { viewBox: '0 0 120 120', width: '34', height: '34', fill: 'none' });
         const txt = el('text', { x: '60', y: '92', 'text-anchor': 'middle', fill: '#131944', 'font-family': 'system-ui, sans-serif', 'font-weight': '900', 'font-size': '11.5' });
         txt.textContent = 'RX';
-        const hTxt = el('text', { x: '60', y: '25.5', 'text-anchor': 'middle', fill: '#FFCD05', 'font-family': 'system-ui, sans-serif', 'font-weight': '900', 'font-size': '7' });
+        const hTxt = el('text', { x: '60', y: '25.5', 'text-anchor': 'middle', fill: '#fe5d14', 'font-family': 'system-ui, sans-serif', 'font-weight': '900', 'font-size': '7' });
         hTxt.textContent = 'RX';
         svg.append(
           el('circle', { cx: '60', cy: '60', r: '58', fill: '#131944' }),
@@ -865,13 +865,13 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
           el('path', { d: 'M31 62C31 40 43 26 60 26C77 26 89 40 89 62V88C89 99 77 106 60 106C43 106 31 99 31 88V62Z', fill: '#131944' }),
           el('path', { d: 'M40 77C40 69 49 66 60 66C71 66 80 69 80 77V92C80 100 71 105 60 105C49 105 40 100 40 92V77Z', fill: '#FFFFFF' }),
           txt,
-          el('rect', { x: '35', y: '40', width: '50', height: '24', rx: '12', fill: '#131944', stroke: '#FFCD05', 'stroke-width': '2' }),
+          el('rect', { x: '35', y: '40', width: '50', height: '24', rx: '12', fill: '#131944', stroke: '#fe5d14', 'stroke-width': '2' }),
           el('ellipse', { cx: '48.5', cy: '52', rx: '4.6', ry: '5.4', fill: '#FFFFFF' }),
           el('circle', { cx: '49.8', cy: '50.6', r: '1.7', fill: '#fe5d14' }),
           el('ellipse', { cx: '71.5', cy: '52', rx: '4.6', ry: '5.4', fill: '#FFFFFF' }),
           el('circle', { cx: '72.8', cy: '50.6', r: '1.7', fill: '#fe5d14' }),
-          el('path', { d: 'M54 60C56 58.2 64 58.2 66 60L60 69.5L54 60Z', fill: '#FFCD05' }),
-          el('path', { d: 'M29 34C29 16 42 7 60 7C78 7 91 16 91 34Z', fill: '#FFCD05', stroke: '#131944', 'stroke-width': '1.8' }),
+          el('path', { d: 'M54 60C56 58.2 64 58.2 66 60L60 69.5L54 60Z', fill: '#fe5d14' }),
+          el('path', { d: 'M29 34C29 16 42 7 60 7C78 7 91 16 91 34Z', fill: '#fe5d14', stroke: '#131944', 'stroke-width': '1.8' }),
           el('rect', { x: '23', y: '31', width: '74', height: '6.5', rx: '3.25', fill: '#fe5d14', stroke: '#131944', 'stroke-width': '1.4' }),
           el('rect', { x: '50', y: '17', width: '20', height: '11', rx: '2.5', fill: '#131944' }),
           hTxt
