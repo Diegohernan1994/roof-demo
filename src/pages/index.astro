@@ -76,6 +76,73 @@ import AnalyticsBeacon from '../components/AnalyticsBeacon.astro';
       img[src=""] {
         display: none !important;
       }
+      /* Ensure Ridgevale SVG logo is ALWAYS sharp & visible on desktop and sticky headers */
+      .logo.different-logo img,
+      .logo.d-none img,
+      .logo img {
+        max-height: 44px;
+        width: auto;
+      }
+      #sticky-header:not(.sticky-menu) .logo.different-logo {
+        display: block !important;
+      }
+      #sticky-header:not(.sticky-menu) .logo.d-none {
+        display: none !important;
+      }
+      #sticky-header.sticky-menu .logo.different-logo {
+        display: none !important;
+      }
+      #sticky-header.sticky-menu .logo.d-none {
+        display: block !important;
+      }
+      /* Show all Latest Projects thumbnails & descriptions clearly */
+      .rv-project-card {
+        display: flex !important;
+        align-items: center !important;
+        gap: 28px !important;
+        padding: 22px 26px !important;
+      }
+      .rv-project-card .project-thumb {
+        display: block !important;
+        flex: 0 0 260px !important;
+        width: 260px !important;
+        height: 170px !important;
+        overflow: hidden !important;
+        border-radius: 10px !important;
+        margin: 0 !important;
+      }
+      .rv-project-card .project-thumb img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        display: block !important;
+      }
+      .rv-project-card .project-content {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+        padding: 0 !important;
+      }
+      .rv-project-card .project-content p {
+        display: block !important;
+        margin: 10px 0 0 !important;
+        color: rgba(255, 255, 255, 0.82) !important;
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+      }
+      @media (max-width: 767px) {
+        .rv-project-card {
+          flex-direction: column !important;
+          align-items: stretch !important;
+          gap: 16px !important;
+          padding: 18px !important;
+        }
+        .rv-project-card .project-thumb {
+          flex: none !important;
+          width: 100% !important;
+          height: 190px !important;
+        }
+      }
     </style>
   </head>
   <body>
